@@ -21,6 +21,14 @@ const dictionary: Record<string, string> = {
     'Selesaikan keenam-enam modul dengan 80%+ untuk layak ke tahap Peserta.',
   'Your completion record is attached to the vendor QR profile and reviewed during inspection.':
     'Rekod penyelesaian anda dilampirkan pada profil QR peniaga dan disemak semasa pemeriksaan.',
+  'Reading modules': 'Modul bacaan',
+  'Read these first, before the course modules. Reference notes only: no questions, no score.':
+    'Baca modul ini dahulu sebelum modul kursus. Nota rujukan sahaja: tiada soalan, tiada markah.',
+  'Read only': 'Bacaan sahaja',
+  '{count} sections': '{count} bahagian',
+  'Show answer': 'Lihat jawapan',
+  Limits: 'Had',
+  Reference: 'Rujukan',
   'Course modules': 'Modul kursus',
   'Work through the list in order, or revisit any module at any time.':
     'Ikuti senarai mengikut urutan, atau ulang kaji mana-mana modul bila-bila masa.',

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   BookOpen,
   Check,
+  ChevronDown,
   CheckCircle2,
   Circle,
   Clock3,
@@ -21,7 +22,8 @@ import { PageHeader, ScoreRing, Toast, useToast } from '@/components/app/shared'
 import { TRAINING_MODULES } from '@/domain/seed';
 import { useApp } from '@/domain/store';
 import type { TrainingModule } from '@/domain/types';
-import { useT } from '@/i18n';
+import { READING, type ReadingBlock } from '@/content/reading';
+import { useLang, useT } from '@/i18n';
 import { cn } from '@/lib/cn';
 
 const PASS_MARK = 80;
@@ -169,6 +171,8 @@ export const Academy = () => {
           </p>
         </Card>
       </div>
+
+      <ReadingModules />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_0.85fr]">
         <Card className="overflow-hidden">
@@ -495,4 +499,142 @@ export const Academy = () => {
       <Toast toast={toast} onClose={clear} />
     </>
   );
+};
+
+const ReadingModules = () => {
+  const t = useT();
+  const { lang } = useLang();
+  const collections = READING[lang];
+  const [activeId, setActiveId] = useState(collections[0].id);
+  const active = collections.find((item) => item.id === activeId) ?? collections[0];
+
+  return (
+    <Card className="mb-4 overflow-hidden">
+      <CardHeader
+        title={t('Reading modules')}
+        description={t('Read these first, before the course modules. Reference notes only: no questions, no score.')}
+        action={<Badge tone="gold">{t('Read only')}</Badge>}
+      />
+      <div className="flex flex-wrap gap-2 border-b border-line-soft px-5 py-3 sm:px-6" role="tablist">
+        {collections.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={item.id === active.id}
+            onClick={() => setActiveId(item.id)}
+            className={cn(
+              'cursor-pointer rounded-full border px-3.5 py-1.5 text-left text-[12px] font-medium transition-colors',
+              item.id === active.id
+                ? 'border-forest-700 bg-forest-800 text-ivory'
+                : 'border-line bg-ivory text-ink-2 hover:border-forest-200',
+            )}
+          >
+            {item.title}
+          </button>
+        ))}
+      </div>
+      <div className="px-5 pt-4 sm:px-6">
+        <p className="text-[12px] leading-relaxed text-ink-2">{active.summary}</p>
+        <div className="mt-2 flex items-center gap-4 text-[10.5px] text-ink-3">
+          <span className="inline-flex items-center gap-1.5">
+            <Clock3 className="h-3.5 w-3.5" /> ~{active.minutes} min
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <BookOpen className="h-3.5 w-3.5" /> {t('{count} sections', { count: active.lessons.length })}
+          </span>
+        </div>
+      </div>
+      <div className="space-y-2 p-5 sm:px-6">
+        {active.lessons.map((lesson, index) => (
+          <details
+            key={lesson.id}
+            open={index === 0}
+            className="group rounded-xl border border-line bg-paper open:border-forest-200 open:bg-forest-50/40"
+          >
+            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 [&::-webkit-details-marker]:hidden">
+              <span className="w-full shrink-0 font-mono text-[9.5px] sm:w-24 uppercase tracking-[0.12em] text-ink-3">
+                {lesson.label}
+              </span>
+              <span className="flex-1 text-[13px] font-semibold text-ink">{lesson.title}</span>
+              <ChevronDown className="h-4 w-4 shrink-0 text-ink-3 transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="space-y-3 px-4 pb-4 text-[12px] leading-relaxed text-ink-2">
+              {lesson.blocks.map((block, blockIndex) => (
+                <ReadingBlockView key={blockIndex} block={block} />
+              ))}
+            </div>
+          </details>
+        ))}
+        <p className="pt-2 text-[10.5px] leading-relaxed text-ink-3">
+          <span className="font-semibold">{t('Limits')}:</span> {active.limits}
+        </p>
+      </div>
+    </Card>
+  );
+};
+
+const ReadingBlockView = ({ block }: { block: ReadingBlock }) => {
+  const t = useT();
+  switch (block.type) {
+    case 'p':
+      return <p>{block.text}</p>;
+    case 'ul':
+    case 'ol': {
+      const List = block.type;
+      return (
+        <List className={cn('space-y-1.5 pl-5', block.type === 'ol' ? 'list-decimal' : 'list-disc')}>
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </List>
+      );
+    }
+    case 'check':
+      return (
+        <ul className="space-y-1.5">
+          {block.items.map((item) => (
+            <li key={item}>
+              <label className="flex cursor-pointer items-start gap-2.5">
+                <input type="checkbox" className="mt-0.5 h-3.5 w-3.5 accent-forest-700" />
+                <span>{item}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      );
+    case 'tip':
+      return (
+        <p className="rounded-lg border border-gold-300/60 bg-gold-100/50 px-3 py-2">
+          <span className="font-semibold text-ink">{block.label}:</span> {block.text}
+        </p>
+      );
+    case 'qa':
+      return (
+        <ol className="space-y-2">
+          {block.items.map((item, index) => (
+            <li key={item.q} className="rounded-lg border border-line bg-ivory px-3 py-2.5">
+              <p className="font-medium text-ink">
+                <span className="mr-2 font-mono text-[10px] text-ink-3">{String(index + 1).padStart(2, '0')}</span>
+                {item.q}
+              </p>
+              <details className="mt-1.5">
+                <summary className="cursor-pointer text-[11px] font-medium text-forest-700">
+                  {t('Show answer')}
+                </summary>
+                <p className="mt-1">
+                  {item.a} <span className="text-ink-3">({item.ref})</span>
+                </p>
+              </details>
+            </li>
+          ))}
+        </ol>
+      );
+    case 'ref':
+      return (
+        <p className="border-t border-line-soft pt-2 text-[10.5px] text-ink-3">
+          <span className="font-semibold">{t('Reference')}:</span> {block.text}
+        </p>
+      );
+  }
 };
