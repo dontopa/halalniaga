@@ -111,7 +111,7 @@ export const Academy = () => {
       <PageHeader
         eyebrow={t('Module 02 · Halal education & training')}
         title={t('Learn the detail that protects the dish.')}
-        description={t('Six short modules built around the decisions a small vendor makes every day. Each ends with a scored quiz; the pass mark is 80%.')}
+        description={t('Six short modules built around the decisions a small vendor makes every day. Each one starts with short notes, then a scored quiz; the pass mark is 80%.')}
         actions={
           <Badge tone="forest">
             {t('{done} of {total} complete', {
@@ -286,6 +286,27 @@ export const Academy = () => {
                 </ul>
               </div>
 
+              <div className="rounded-xl border border-forest-200 bg-forest-50/60 p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-forest-800">
+                    {t('Step 1 · Education notes')}
+                  </p>
+                  <BookOpen className="h-3.5 w-3.5 text-forest-700" />
+                </div>
+                <div className="mt-2.5 space-y-3">
+                  {selected.lesson.map((section) => (
+                    <div key={section.heading}>
+                      <p className="text-[11.5px] font-semibold text-ink">
+                        {t(section.heading)}
+                      </p>
+                      <p className="mt-0.5 text-[10.5px] leading-relaxed text-ink-2">
+                        {t(section.body)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               <div className="rounded-xl border border-line bg-sand/40 p-3">
                 <div className="flex items-center justify-between text-[10.5px] text-ink-3">
                   <span>{t('Best quiz score')}</span>
@@ -307,10 +328,12 @@ export const Academy = () => {
 
               <Button className="w-full" onClick={() => openQuiz(selected)}>
                 <PlayCircle className="h-4 w-4" />
-                {isComplete(selected.id) ? t('Retake the quiz') : t('Start the quiz')}
+                {isComplete(selected.id)
+                  ? t('Step 2 · Retake the quiz')
+                  : t('Step 2 · Start the quiz')}
               </Button>
               <p className="text-center text-[9.5px] leading-relaxed text-ink-3">
-                {t('The quiz is a learning check, not a professional certification. Completion is recorded in your programme profile.')}
+                {t('Read the notes first, then answer the quiz. The quiz is a learning check, not a professional certification.')}
               </p>
             </div>
           </Card>

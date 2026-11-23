@@ -25,7 +25,7 @@ import type {
   TrainingProgress,
 } from './types';
 
-const STORAGE_KEY = 'halalniaga.state.v1';
+const STORAGE_KEY = 'halalniaga.state.v2';
 
 const loadState = (): AppState => {
   try {
@@ -163,8 +163,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
             `HN-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${String(
               current.purchases.length + 1,
             ).padStart(3, '0')}`,
-          verifiedSource:
-            supplier.status === 'certified' || supplier.status === 'verified',
+          verifiedGoods: product.halalStatus === 'verified',
           evidencePhoto: input.evidencePhoto,
           halalStampSeen: input.halalStampSeen,
           sourceNote: input.sourceNote,
@@ -214,7 +213,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
           address: input.address.trim() || input.area,
           categories: [input.category],
           distanceKm: 0,
-          status: 'pending',
           certificateNo: null,
           issuedOn: null,
           validUntil: null,
@@ -254,7 +252,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
             `HN-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${String(
               current.purchases.length + 1,
             ).padStart(3, '0')}`,
-          verifiedSource: false,
+          verifiedGoods: false,
           evidencePhoto: input.evidencePhoto,
           halalStampSeen: input.halalStampSeen,
           sourceNote: input.sourceNote,

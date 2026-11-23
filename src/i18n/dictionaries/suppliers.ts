@@ -1,14 +1,72 @@
 const dictionary: Record<string, string> = {
-  // Suppliers
-  'Module 01 · Supplier finder': 'Modul 01 · Carian pembekal',
+  // Suppliers / goods finder
+  'Module 01 · Halal goods finder': 'Modul 01 · Carian barangan halal',
+  'Find goods you can stand behind.': 'Cari barangan yang boleh anda yakini.',
+  'Search suppliers of fresh chicken, beef and mutton, then check the status of each listed item. A supplier certificate is reference only — it does not automatically cover every item the shop sells.':
+    'Cari pembekal barangan ayam, daging lembu dan kambing segar, kemudian semak status setiap barangan yang tersenarai. Sijil pembekal hanyalah rujukan dan tidak semestinya merangkumi setiap barang yang dijual.',
+  'Goods supplier': 'Pembekal barangan',
+  'Listed goods': 'Barangan tersenarai',
+  'Verified goods': 'Barangan disahkan',
+  'Under review': 'Dalam semakan',
+  'Not verified': 'Belum disahkan',
+  'Search goods, supplier or tag…': 'Cari barangan, pembekal atau tag…',
+  'Search goods': 'Cari barangan',
+  'Try a different area, category or item status. New suppliers are added to the pilot network as goods are verified.':
+    'Cuba kawasan, kategori atau status barangan lain. Pembekal baharu ditambah ke rangkaian perintis apabila barangan disahkan.',
+  '{verified} of {total} verified': '{verified} daripada {total} disahkan',
+  '{verified}/{total} verified': '{verified}/{total} disahkan',
+  '{count} not verified': '{count} belum disahkan',
+  '{count} goods': '{count} barangan',
+  'Supplier certificate (reference)': 'Sijil pembekal (rujukan)',
+  'Supplier certificate': 'Sijil pembekal',
+  'No supplier certificate': 'Tiada sijil pembekal',
+  'This item has accepted halal evidence on file. Keep the receipt with your purchase record and check the certificate scope again at renewal.':
+    'Barangan ini mempunyai bukti halal yang diterima dalam fail. Simpan resit bersama rekod pembelian dan semak semula skop sijil semasa pembaharuan.',
+  'The evidence for this item is still being reviewed. Treat it as unconfirmed until the supplier provides accepted documents.':
+    'Bukti untuk barangan ini masih dalam semakan. Anggap ia belum pasti sehingga pembekal memberikan dokumen yang diterima.',
+  'There is not enough halal evidence for this item. Treat it as unconfirmed, pause the purchase, and ask the supplier for a certificate that names the product.':
+    'Bukti halal untuk barangan ini tidak mencukupi. Anggap ia belum pasti, hentikan pembelian, dan minta sijil daripada pembekal yang menamakan barangan tersebut.',
+  'Verified goods spend': 'Perbelanjaan barangan disahkan',
+  'Goods supplier linked to each purchase':
+    'Pembekal barangan dikaitkan dengan setiap pembelian',
+  'Verified goods for recent purchases':
+    'Barangan disahkan untuk pembelian terkini',
+  'Search goods, supplier or receipt…': 'Cari barangan, pembekal atau resit…',
+  'Supplier mix': 'Campuran pembekal barangan',
+  'Where your recorded spend goes, and how much of it is for verified goods.':
+    'Ke mana perbelanjaan yang direkodkan pergi, dan berapa banyak untuk barangan yang disahkan.',
+  '{count} goods in the demo directory · status shown exactly as recorded':
+    '{count} barangan dalam direktori demo · status dipaparkan seperti direkodkan',
+  'Barcode checks can confirm the item identity, not the whole shop or supply chain. A verified item can still be contaminated by a shared utensil.':
+    'Semakan kod bar dapat mengesahkan identiti barangan, bukan keseluruhan kedai atau rantaian bekalan. Barangan yang disahkan masih boleh tercemar oleh perkakas yang dikongsi.',
+  'Scan or enter an item barcode to see what the programme record says about that item, its supplier and the evidence behind it.':
+    'Imbas atau masukkan kod bar barangan untuk melihat apa yang direkodkan program tentang barangan itu, pembekalnya dan bukti yang menyokongnya.',
+  'Scan or type a barcode to see the item’s verification status, its supplier and the certificate reference attached to it.':
+    'Imbas atau taip kod bar untuk melihat status pengesahan barangan, pembekalnya dan rujukan sijil yang dilampirkan.',
+  'Edit goods supplier details. Keep the existing IDs.':
+    'Edit butiran pembekal barangan. Kekalkan ID sedia ada.',
+  'Certificate valid until': 'Sijil sah sehingga',
+  'Supplier certificate watchlist': 'Senarai pantau sijil pembekal',
+  'Supplier certificates are supporting reference only. A renewal check is still needed before the date shown, but the item status is what counts at purchase.':
+    'Sijil pembekal hanyalah rujukan sokongan. Semakan pembaharuan masih perlu dibuat sebelum tarikh yang dipaparkan, tetapi status barangan yang dikira semasa pembelian.',
+  'Goods verification status': 'Status pengesahan barangan',
+  'Status applies to the listed goods only, not the whole shop.':
+    'Status ini terpakai kepada barangan yang disenaraikan sahaja, bukan keseluruhan kedai.',
+  Goods: 'Barangan',
+  'Some listed goods are not verified yet. Purchases of those items are recorded but do not count toward your verified sourcing score.':
+    'Sebahagian barangan tersenarai belum disahkan. Pembelian barangan tersebut tetap direkodkan tetapi tidak dikira dalam skor perolehan disahkan anda.',
+  'Nearby shops for fresh chicken, beef and mutton, pinned by area.':
+    'Kedai berdekatan untuk ayam, daging lembu dan kambing segar, ditanda mengikut kawasan.',
+  'Goods supplier map': 'Peta pembekal barangan',
+  'Nearby verified goods': 'Barangan disahkan berdekatan',
+  '{count} suppliers': '{count} pembekal',
   'Find a source you can stand behind.': 'Cari sumber yang boleh anda yakini.',
   'Search nearby suppliers of fresh wet ingredients — poultry, meat, seafood, produce, dairy and eggs — or broaden to dry goods. Certification status is shown at product level, because a company certificate does not automatically cover every item it sells.':
     'Cari pembekal berdekatan untuk bahan basah segar seperti ayam, daging, makanan laut, hasil segar, tenusu dan telur, atau luaskan carian kepada barang kering. Status pensijilan dipaparkan pada tahap produk kerana sijil syarikat tidak semestinya merangkumi setiap barang yang dijual.',
   'Record purchase': 'Rekod pembelian',
   'Supplier map': 'Peta pembekal',
   'Nearby shops for raw ingredients, pinned by area.':
-    'Kedai berdekatan untuk bahan mentah, ditanda mengikut kawasan.',
-  'Illustrative map': 'Peta ilustratif',
+    'Kedai berdekatan untuk bahan mentah, ditanda mengikut kawasan.',  'Illustrative map': 'Peta ilustratif',
   'Map pin for {name}': 'Penanda peta untuk {name}',
   'Sabah · illustrative': 'Sabah · ilustratif',
   'Open in Google Maps': 'Buka dalam Google Maps',
@@ -17,7 +75,7 @@ const dictionary: Record<string, string> = {
     'Pilih penanda untuk melihat kedai dan membuka arah.',
   '{distance} km from your stall': '{distance} km dari gerai anda',
   Certified: 'Diperakui',
-  'Verified sources': 'Sumber disahkan',
+  'Verified sources': 'Barangan disahkan',
   'Pending checks': 'Menunggu semakan',
   Lapsed: 'Tamat tempoh',
   'Search supplier, product or tag…': 'Cari pembekal, produk atau tag…',
@@ -33,7 +91,7 @@ const dictionary: Record<string, string> = {
   'Wet ingredients': 'Bahan basah',
   'All statuses': 'Semua status',
   Verified: 'Disahkan',
-  Pending: 'Menunggu',
+  Pending: 'Dalam semakan',
   'of {total} suppliers': 'daripada {total} pembekal',
   'No suppliers match this search': 'Tiada pembekal sepadan dengan carian ini',
   'Try a different area, category or status. New suppliers are added to the pilot network as certificates are verified.':
@@ -51,7 +109,7 @@ const dictionary: Record<string, string> = {
     'Senarai pendek anda untuk kitaran menu semasa.',
   'No saved suppliers yet. Use the bookmark on any supplier card.':
     'Belum ada pembekal disimpan. Gunakan penanda pada mana-mana kad pembekal.',
-  'Certificate watchlist': 'Senarai pantau sijil',
+  'Certificate watchlist': 'Senarai pantau sijil pembekal',
   'Never let a certificate lapse silently. These suppliers need a renewal check before the date shown.':
     'Jangan biarkan sijil tamat tempoh tanpa disedari. Semak pembaharuan pembekal ini sebelum tarikh yang dipaparkan.',
   'No certificate': 'Tiada sijil',
@@ -74,19 +132,20 @@ const dictionary: Record<string, string> = {
     'Sijil pembekal ini telah tamat tempoh. Pembelian tetap direkodkan tetapi tidak dikira dalam skor perolehan disahkan anda.',
   'Certificate details are illustrative demo data. In production this panel would query JAKIM’s public halal directory and the supplier’s own certificate record.':
     'Butiran sijil ialah data demo untuk ilustrasi. Dalam sistem sebenar, panel ini akan merujuk direktori halal awam JAKIM dan rekod sijil pembekal itu sendiri.',
-  '{count} suppliers in the pilot network · status reviewed at every purchase':
-    '{count} pembekal dalam rangkaian perintis · status disemak pada setiap pembelian',
+  '{count} suppliers in the pilot network · item status reviewed at every purchase':
+    '{count} pembekal dalam rangkaian perintis · status barangan disemak pada setiap pembelian',
 
   // Purchases
   Date: 'Tarikh',
   Quantity: 'Kuantiti',
   Receipt: 'Resit',
-  'Verified source': 'Sumber disahkan',
+  'Verified source': 'Barangan disahkan',
   'Amount (MYR)': 'Jumlah (MYR)',
   Yes: 'Ya',
   No: 'Tidak',
   'Purchase log exported as CSV.': 'Log pembelian dieksport sebagai CSV.',
   'Module 03 · Purchase tracking': 'Modul 03 · Penjejakan pembelian',
+  'Every item, with a source.': 'Setiap barangan, dengan sumbernya.',
   'Every ingredient, with a source.': 'Setiap bahan, dengan sumbernya.',
   'A purchase record is only useful if it answers four questions: who supplied it, what it was, how much, and when. This log captures all four.':
     'Rekod pembelian hanya berguna jika ia menjawab empat soalan: siapa pembekalnya, apa barangnya, berapa banyak, dan bila. Log ini merakam kesemuanya.',
@@ -119,7 +178,7 @@ const dictionary: Record<string, string> = {
   'Receipt or invoice number on every record':
     'Nombor resit atau invois pada setiap rekod',
   'Supplier linked to each purchase': 'Pembekal dikaitkan dengan setiap pembelian',
-  'Verified source for recent purchases': 'Sumber disahkan untuk pembelian terkini',
+  'Verified source for recent purchases': 'Barangan disahkan untuk pembelian terkini',
   'Records within the last 30 days': 'Rekod dalam tempoh 30 hari terakhir',
   'A missing receipt does not make food non-halal, but it weakens the evidence trail. The log flags gaps before an inspection does.':
     'Ketiadaan resit tidak menjadikan makanan tidak halal, tetapi ia melemahkan jejak bukti. Log ini menandakan jurang sebelum pemeriksaan menemuinya.',
@@ -154,7 +213,7 @@ const dictionary: Record<string, string> = {
   'Scan result': 'Hasil imbasan',
   'No certificate on file': 'Tiada sijil dalam fail',
   'Valid until {date}': 'Sah sehingga {date}',
-  'Pending verification': 'Menunggu pengesahan',
+  'Pending verification': 'Dalam semakan',
   'Scan another': 'Imbas lagi',
   'The scanner uses the programme’s product directory. In production it would query JAKIM’s public halal directory and the supplier’s certificate scope.':
     'Pengimbas menggunakan direktori produk program. Dalam sistem sebenar, ia akan merujuk direktori halal awam JAKIM dan skop sijil pembekal.',
@@ -165,7 +224,7 @@ const dictionary: Record<string, string> = {
   'No scans yet. Try a sample label.': 'Belum ada imbasan. Cuba label contoh.',
   '{count} products in the demo directory · status shown exactly as recorded':
     '{count} produk dalam direktori demo · status dipaparkan seperti direkodkan',
-  'Certified product': 'Produk diperakui',
+  'Certified product': 'Barangan disahkan',
   'This product is covered by a valid halal certificate. File the receipt with your purchase record and check the certificate scope again at renewal.':
     'Produk ini dilindungi oleh sijil halal yang sah. Simpan resit bersama rekod pembelian anda dan semak semula skop sijil semasa pembaharuan.',
   'The supplier is verified by the programme. Confirm that the certificate scope covers the exact product you bought, not only the supplier company.':

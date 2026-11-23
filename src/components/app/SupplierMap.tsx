@@ -3,15 +3,14 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { Badge, Card } from '@/components/ui';
-import { StatusBadge } from '@/components/badges';
+import { summariseGoods, summariseGoodsStatus } from '@/domain/goods';
 import { useT } from '@/i18n';
-import type { Supplier } from '@/domain/types';
+import type { HalalStatus, Product, Supplier } from '@/domain/types';
 
-const PIN_COLOUR: Record<Supplier['status'], string> = {
-  certified: '#0b4f3c',
+const PIN_COLOUR: Record<HalalStatus, string> = {
   verified: '#2f8f68',
   pending: '#c99a4b',
-  expired: '#b4553f',
+  unverified: '#b4553f',
 };
 
 const googleMapsUrl = (supplier: Supplier) =>
@@ -30,11 +29,13 @@ const escapeHtml = (value: string) =>
  */
 export const SupplierMap = ({
   suppliers,
+  products,
   selectedId,
   onSelect,
   onDetails,
 }: {
   suppliers: Supplier[];
+  products: Product[];
   selectedId?: string;
   onSelect: (supplier: Supplier) => void;
   onDetails?: (supplier: Supplier) => void;
@@ -91,10 +92,13 @@ export const SupplierMap = ({
       const lat = supplier.lat as number;
       const lng = supplier.lng as number;
       points.push([lat, lng]);
+      const goods = products.filter(
+        (product) => product.supplierId === supplier.id,
+      );
 
       const icon = L.divIcon({
         className: 'halalniaga-pin',
-        html: `<span style="display:block;width:16px;height:16px;border-radius:9999px;background:${PIN_COLOUR[supplier.status]};border:2px solid #fdfbf5;box-shadow:0 2px 8px rgba(11,79,60,0.4)"></span>`,
+        html: `<span style="display:block;width:16px;height:16px;border-radius:9999px;background:${PIN_COLOUR[summariseGoodsStatus(goods)]};border:2px solid #fdfbf5;box-shadow:0 2px 8px rgba(11,79,60,0.4)"></span>`,
         iconSize: [16, 16],
         iconAnchor: [8, 8],
         popupAnchor: [0, -8],
@@ -124,7 +128,7 @@ export const SupplierMap = ({
     } else if (points.length > 1) {
       map.fitBounds(L.latLngBounds(points), { padding: [34, 34], maxZoom: 12 });
     }
-  }, [located]);
+  }, [located, products]);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -140,16 +144,19 @@ export const SupplierMap = ({
   const selected = suppliers.find((supplier) => supplier.id === selectedId);
   const selectedHasPoint =
     selected && typeof selected.lat === 'number' && selected.lng !== undefined;
+  const selectedCounts = selected
+    ? summariseGoods(products.filter((product) => product.supplierId === selected.id))
+    : null;
 
   return (
     <Card id="map" className="scroll-mt-24 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line-soft px-5 py-3.5">
         <div>
           <h2 className="text-[13px] font-semibold text-ink">
-            {t('Supplier map')}
+            {t('Goods supplier map')}
           </h2>
           <p className="mt-0.5 text-[10.5px] text-ink-3">
-            {t('Nearby shops for raw ingredients, pinned by area.')}
+            {t('Nearby shops for fresh chicken, beef and mutton, pinned by area.')}
           </p>
         </div>
         <Badge tone="forest">OpenStreetMap</Badge>
@@ -159,7 +166,7 @@ export const SupplierMap = ({
         <div
           ref={containerRef}
           className="relative z-0 h-[300px] w-full bg-[#eef1e8] sm:h-[340px]"
-          aria-label={t('Supplier map')}
+          aria-label={t('Goods supplier map')}
         />
 
         <div className="border-t border-line-soft bg-paper p-4 lg:border-l lg:border-t-0">
@@ -174,7 +181,21 @@ export const SupplierMap = ({
                     {selected.name}
                   </h3>
                 </div>
-                <StatusBadge status={selected.status} />
+                <div className="text-right">
+                  <p className="text-[10.5px] font-medium text-forest-700">
+                    {t('{verified}/{total} verified', {
+                      verified: selectedCounts?.verified ?? 0,
+                      total: selectedCounts?.total ?? 0,
+                    })}
+                  </p>
+                  {(selectedCounts?.unverified ?? 0) > 0 && (
+                    <p className="text-[9.5px] text-danger">
+                      {t('{count} not verified', {
+                        count: selectedCounts?.unverified ?? 0,
+                      })}
+                    </p>
+                  )}
+                </div>
               </div>
               <p className="mt-2 flex items-start gap-1.5 text-[10.5px] leading-relaxed text-ink-3">
                 <MapPin className="mt-0.5 h-3 w-3 shrink-0" />

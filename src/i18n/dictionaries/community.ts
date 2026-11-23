@@ -93,17 +93,21 @@ const dictionary: Record<string, string> = {
     'Setiap rekod mewujudkan pautan yang boleh dijejak antara gerai anda dan sumber bahan.',
   'Cancel': 'Batal',
   'Save purchase': 'Simpan pembelian',
-  'Supplier': 'Pembekal',
-  'Certified': 'Diperakui',
-  'Verified': 'Disahkan',
-  'Pending': 'Menunggu',
-  'Lapsed': 'Tamat tempoh',
-  'Certificate valid until {date}. This purchase will count toward verified sourcing.':
-    'Sijil sah sehingga {date}. Pembelian ini akan dikira dalam perolehan yang disahkan.',
-  'This supplier is not currently verified. The purchase will be logged, but it will not count toward your sourcing score.':
-    'Pembekal ini belum disahkan buat masa ini. Pembelian akan direkodkan, tetapi tidak akan dikira dalam skor perolehan anda.',
-  'Product': 'Produk',
+  'Goods supplier': 'Pembekal barangan',
+  'Goods status': 'Status barangan',
+  'Verified goods': 'Barangan disahkan',
+  'Under review': 'Dalam semakan',
+  'Not verified': 'Belum disahkan',
+  'These goods have accepted halal evidence on file. This purchase will count toward verified sourcing.':
+    'Barangan ini mempunyai bukti halal yang diterima dalam fail. Pembelian ini akan dikira dalam perolehan disahkan.',
+  'These goods are not verified. The purchase will be logged, but it will not count toward your sourcing score.':
+    'Barangan ini belum disahkan. Pembelian tetap direkodkan, tetapi tidak dikira dalam skor perolehan anda.',
+  'Status applies to the selected goods only.':
+    'Status ini terpakai kepada barangan yang dipilih sahaja.',
+  Product: 'Produk',
+  Goods: 'Barangan',
   'No products listed': 'Tiada produk disenaraikan',
+  'No goods listed': 'Tiada barangan disenaraikan',
   'Quantity': 'Kuantiti',
   'Unit: {unit}': 'Unit: {unit}',
   'Receipt / invoice number': 'Nombor resit / invois',
@@ -112,34 +116,32 @@ const dictionary: Record<string, string> = {
   'e.g. INV-2026-0421': 'cth. INV-2026-0421',
   'Estimated total': 'Anggaran jumlah',
   'Source record': 'Rekod sumber',
-  'Verified supplier': 'Pembekal disahkan',
-  'Unverified supplier': 'Pembekal tidak disahkan',
   'Logged by': 'Direkod oleh',
   'In this prototype the purchase is stored locally in your browser. No payment is processed and no order is sent to the supplier.':
     'Dalam prototaip ini, pembelian disimpan dalam pelayar anda sahaja. Tiada pembayaran diproses dan tiada pesanan dihantar kepada pembekal.',
-  '{product} recorded from {supplier}. Source verified.':
-    '{product} direkodkan daripada {supplier}. Sumber disahkan.',
-  '{product} recorded — this supplier is not verified, so it will not earn sourcing credit.':
-    '{product} direkodkan. Pembekal ini tidak disahkan, jadi pembelian tidak akan mendapat kredit perolehan.',
+  '{product} recorded from {supplier}. Goods verified.':
+    '{product} direkodkan daripada {supplier}. Barangan disahkan.',
+  '{product} recorded — these goods are not verified, so the purchase will not earn sourcing credit.':
+    '{product} direkodkan — barangan ini belum disahkan, jadi pembelian tidak akan mendapat kredit perolehan.',
   'Purchase': 'Pembelian',
   'From the directory': 'Daripada direktori',
-  'Key in a new supplier': 'Key in pembekal baharu',
+  'Key in a new goods supplier': 'Masukkan pembekal barangan baharu',
   'Use this when the shop is not in the directory. A photo of the invoice or the halal stamp helps the programme review it.':
     'Guna pilihan ini apabila kedai tiada dalam direktori. Gambar invois atau cap halal membantu program menyemaknya.',
-  'Supplier name': 'Nama pembekal',
+  'Goods supplier name': 'Nama pembekal barangan',
   'e.g. Kedai Ayam Acen': 'cth. Kedai Ayam Acen',
   'Area': 'Kawasan',
   'Address (optional)': 'Alamat (pilihan)',
   'Shop or market stall': 'Kedai atau gerai pasar',
-  'Product name': 'Nama produk',
+  'Goods name': 'Nama barangan',
   'e.g. Fresh chicken': 'cth. Ayam segar',
   'Category': 'Kategori',
   'Unit': 'Unit',
   'kg': 'kg',
   'Price per unit (RM)': 'Harga seunit (RM)',
-  'Save supplier and purchase': 'Simpan pembekal dan pembelian',
-  'New supplier recorded — waiting for programme review.':
-    'Pembekal baharu direkodkan — menunggu semakan program.',
+  'Save goods supplier and purchase': 'Simpan pembekal barangan dan pembelian',
+  'New goods supplier recorded — waiting for programme review.':
+    'Pembekal barangan baharu direkodkan — menunggu semakan program.',
   'Invoice or halal-stamp photo (optional)':
     'Gambar invois atau cap halal (pilihan)',
   'Stored on this device and visible on your public record for monitoring.':
@@ -151,9 +153,9 @@ const dictionary: Record<string, string> = {
   'Could not read that photo. Try a JPG or PNG.':
     'Gambar itu tidak dapat dibaca. Cuba JPG atau PNG.',
   'Halal stamp on the packaging': 'Cap halal pada bungkusan',
-  'Tick this if the packaging carries a halal stamp. The programme still reviews the supplier before it counts as verified.':
-    'Tandakan jika bungkusan ada cap halal. Program tetap menyemak pembekal sebelum ia dikira disahkan.',
-  'New supplier · pending review': 'Pembekal baharu · menunggu semakan',
+  'Tick this if the packaging carries a halal stamp. The programme still reviews the goods before they count as verified.':
+    'Tandakan jika bungkusan ada cap halal. Program tetap menyemak barangan sebelum ia dikira disahkan.',
+  'New goods · pending review': 'Barangan baharu · menunggu semakan',
   'Evidence': 'Bukti',
   'View evidence': 'Lihat bukti',
   'Purchase evidence': 'Bukti pembelian',
@@ -191,9 +193,9 @@ const dictionary: Record<string, string> = {
   '{completed} of {total} modules passed · pass mark 80%':
     '{completed} daripada {total} modul lulus · markah lulus 80%',
   '{duration} min · {count} questions': '{duration} minit · {count} soalan',
-  'Verified source records': 'Rekod sumber disahkan',
-  'Suppliers recorded against recent purchases.':
-    'Pembekal yang direkodkan bagi pembelian terkini.',
+  'Verified goods records': 'Rekod barangan disahkan',
+  'Goods suppliers recorded against recent purchases.':
+    'Pembekal barangan yang direkodkan bagi pembelian terkini.',
   '{count} recorded purchases': '{count} pembelian direkodkan',
   'Last {date}': 'Terakhir {date}',
   'No certificate on file': 'Tiada sijil dalam fail',
@@ -207,8 +209,8 @@ const dictionary: Record<string, string> = {
   '{count} controls flagged for improvement. The vendor has a corrective action list in the workspace.':
     '{count} kawalan ditandakan untuk penambahbaikan. Peniaga ada senarai tindakan pembetulan dalam ruang kerja.',
   'What this record means': 'Maksud rekod ini',
-  'The vendor has completed programme training, recorded purchases from verified suppliers and completed a self-assessment. The record is maintained through periodic programme checks.':
-    'Peniaga telah menyelesaikan latihan program, merekodkan pembelian daripada pembekal yang disahkan dan melengkapkan penilaian kendiri. Pemeriksaan program berkala memastikan rekod ini kekal terkini.',
+  'The vendor has completed programme training, recorded purchases of verified goods and completed a self-assessment. The record is maintained through periodic programme checks.':
+    'Peniaga telah menyelesaikan latihan program, merekodkan pembelian barangan yang disahkan dan melengkapkan penilaian kendiri. Pemeriksaan program berkala memastikan rekod ini kekal terkini.',
   'It is not a Malaysian halal certificate. SPHM certification is issued only by JAKIM or a recognised state Islamic authority.':
     'Ia bukan sijil halal Malaysia. Pensijilan SPHM hanya dikeluarkan oleh JAKIM atau pihak berkuasa Islam negeri yang diiktiraf.',
   'Inspection history': 'Sejarah pemeriksaan',

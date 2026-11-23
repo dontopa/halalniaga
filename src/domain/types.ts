@@ -7,7 +7,13 @@
  * held by a supplier or product — never to the programme itself.
  */
 
-export type HalalStatus = 'certified' | 'verified' | 'pending' | 'expired';
+/**
+ * Verification status of a listed item, never of a shop or premises.
+ * - verified: accepted halal evidence for this item
+ * - pending: evidence is still being reviewed
+ * - unverified: not enough evidence on file yet
+ */
+export type HalalStatus = 'verified' | 'pending' | 'unverified';
 
 export type Tier = 'learner' | 'verified' | 'monitored';
 
@@ -34,7 +40,7 @@ export interface Supplier {
   address: string;
   categories: SupplierCategory[];
   distanceKm: number;
-  status: HalalStatus;
+  /** Certificate held by the business, shown as supporting reference only. */
   certificateNo: string | null;
   issuedOn: string | null;
   validUntil: string | null;
@@ -47,6 +53,8 @@ export interface Supplier {
   lng?: number;
   manual?: boolean;
   sourceNote?: string;
+  /** Optional clarification, e.g. that a premises certificate does not cover every item. */
+  premisesNote?: string;
 }
 
 export interface Product {
@@ -70,7 +78,8 @@ export interface Purchase {
   amount: number;
   purchasedAt: string;
   receiptNo: string;
-  verifiedSource: boolean;
+  /** True only when the purchased item itself is verified, not the whole shop. */
+  verifiedGoods: boolean;
   evidencePhoto?: string;
   halalStampSeen?: boolean;
   sourceNote?: string;
@@ -84,6 +93,11 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface LessonSection {
+  heading: string;
+  body: string;
+}
+
 export interface TrainingModule {
   id: string;
   order: number;
@@ -91,6 +105,8 @@ export interface TrainingModule {
   summary: string;
   durationMin: number;
   topics: string[];
+  /** Short education notes read before the quiz. */
+  lesson: LessonSection[];
   quiz: QuizQuestion[];
 }
 
@@ -124,6 +140,7 @@ export type AlertKind =
   | 'certificate'
   | 'assessment'
   | 'supplier'
+  | 'product'
   | 'training';
 
 export interface HalalAlert {

@@ -41,8 +41,9 @@ export const ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
   },
   {
     id: 'aq-suppliers',
-    prompt: 'Every main ingredient comes from a supplier whose halal status I can show.',
-    help: 'A supplier certificate, a verified programme record, or a signed declaration all count.',
+    prompt:
+      'Every main ingredient comes from a supplier whose item-level halal status I can show.',
+    help: 'A product certificate, a verified programme record, or a signed declaration all count.',
     weight: 3,
   },
   {
@@ -103,6 +104,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
       'What halal actually covers — from ingredients and slaughter to handling, storage and trust.',
     durationMin: 18,
     topics: ['Halal and haram', 'Toyyib quality', 'Your responsibilities', 'Myth-busting'],
+    lesson: [
+      {
+        heading: 'Halal is more than ingredients',
+        body: 'Halal covers the source, the slaughter, the ingredients, and the way food is handled, stored and served. A dish can avoid pork and alcohol and still fail on contamination or an unverified ingredient.',
+      },
+      {
+        heading: 'Know where certification sits',
+        body: 'JAKIM or a recognised state Islamic authority issues Malaysian halal certification. HALALNiaga recognition records participation and evidence; it is not a halal certificate.',
+      },
+    ],
     quiz: [
       {
         id: 'q1',
@@ -153,6 +164,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
       'How to verify the source of chicken, beef and mutton, and what evidence to keep.',
     durationMin: 22,
     topics: ['Halal slaughter', 'Supplier evidence', 'Frozen vs fresh', 'Red flags'],
+    lesson: [
+      {
+        heading: 'Follow the animal back to its source',
+        body: 'For chicken, beef and mutton, the strongest evidence is a valid certificate that names the product and the slaughterhouse. Keep it with the purchase record.',
+      },
+      {
+        heading: 'What to do when evidence is missing',
+        body: 'Unlabelled frozen meat or a receipt with no supplier details is not proof. Treat it as unverified, pause the purchase, and ask the supplier for documents before using it.',
+      },
+    ],
     quiz: [
       {
         id: 'q1',
@@ -203,6 +224,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
       'Read labels with confidence: emulsifiers, gelatine, flavourings and alcohol carriers.',
     durationMin: 20,
     topics: ['E-numbers', 'Gelatine', 'Alcohol in flavourings', 'Label reading'],
+    lesson: [
+      {
+        heading: 'Read the label for what is not named',
+        body: 'Gelatine, emulsifiers such as E471, and flavourings can come from animal or plant sources. A code alone rarely tells you which, so check the manufacturer’s evidence.',
+      },
+      {
+        heading: 'When in doubt, verify',
+        body: 'An unclear additive is not automatically haram, but it is not verified either. Ask the supplier for a product certificate or choose a product with accepted evidence.',
+      },
+    ],
     quiz: [
       {
         id: 'q1',
@@ -253,6 +284,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
       'A practical colour-coding and workflow system that works in a small stall.',
     durationMin: 16,
     topics: ['Colour coding', 'Workflow order', 'Shared oil', 'Cleaning'],
+    lesson: [
+      {
+        heading: 'Separate by colour and by order',
+        body: 'Use colour-coded boards and knives for raw meat, produce and cooked food. Work from the least to the most contaminated, and clean and sanitise between tasks.',
+      },
+      {
+        heading: 'Shared oil and shared tools',
+        body: 'Frying oil, cloths and sinks can carry contamination from one item to another. Keep a change schedule and never fry a non-halal item in halal oil.',
+      },
+    ],
     quiz: [
       {
         id: 'q1',
@@ -303,6 +344,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
       'Keep ingredients identifiable, covered and cold — and know when to discard.',
     durationMin: 15,
     topics: ['Temperature zones', 'Labelling', 'FIFO', 'Waste'],
+    lesson: [
+      {
+        heading: 'Keep food identifiable',
+        body: 'Store raw food covered, labelled and at the right temperature: chilled stock below 4°C and frozen stock below -18°C. Use First In, First Out so older stock is used first.',
+      },
+      {
+        heading: 'Discard what you cannot identify',
+        body: 'An unlabelled container cannot be verified as halal or safe. If you cannot identify and date it, discard it rather than guess.',
+      },
+    ],
     quiz: [
       {
         id: 'q1',
@@ -348,6 +399,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
       'How to keep a 30-second purchase log that stands up to a spot check.',
     durationMin: 14,
     topics: ['Receipts', 'Digital records', 'QR transparency', 'Inspection prep'],
+    lesson: [
+      {
+        heading: 'Four fields make a record useful',
+        body: 'Write down the supplier, the item, the quantity and the date. Add the receipt number or a photo so the record can be checked later.',
+      },
+      {
+        heading: 'The record is the evidence',
+        body: 'A receipt alone does not make food halal. The record links each item to a source and a status, which is what an inspector or a customer can verify.',
+      },
+    ],
     quiz: [
       {
         id: 'q1',
@@ -412,31 +473,22 @@ export const PRODUCTS = productsContent as unknown as Product[];
 const purchaseSeeds: Array<[string, string, number, number]> = [
   // [supplierId, productId, quantity, daysAgo]
   ['sup-sri-tanjung', 'prd-chicken-whole', 6, 3],
-  ['sup-sabah-fresh', 'prd-kangkung', 4, 4],
-  ['sup-sabah-fresh', 'prd-tomato', 5, 4],
-  ['sup-kinabalu-dairy', 'prd-eggs', 2, 8],
-  ['sup-sazarah', 'prd-rice', 1, 12],
-  ['sup-sri-tanjung', 'prd-chicken-breast', 4, 16],
-  ['sup-borneo-meats', 'prd-beef-brisket', 3, 21],
-  ['sup-papar-valley', 'prd-chilli-sauce', 6, 27],
-  ['sup-sabah-fresh', 'prd-shallot', 4, 33],
-  ['sup-kinabalu-dairy', 'prd-milk', 6, 38],
-  ['sup-sazarah', 'prd-cooking-oil', 1, 46],
-  ['sup-borneo-meats', 'prd-mutton', 2, 58],
-  ['sup-sri-tanjung', 'prd-chicken-whole', 5, 74],
-  ['sup-sandakan-spice', 'prd-sandakan-pepper', 2, 19],
-  ['sup-tawau-sea', 'prd-frozen-prawn', 2, 65],
-  ['sup-sazarah', 'prd-curry-powder', 3, 88],
-  ['sup-sabah-fresh', 'prd-kangkung', 5, 102],
-  ['sup-papar-valley', 'prd-soy-sauce', 4, 118],
+  ['sup-cks', 'prd-cks-chicken', 4, 5],
+  ['sup-borneo-meats', 'prd-beef-brisket', 3, 8],
+  ['sup-sri-tanjung', 'prd-chicken-breast', 4, 12],
+  ['sup-cks', 'prd-cks-chicken-product', 2, 16],
+  ['sup-borneo-meats', 'prd-mutton', 2, 21],
+  ['sup-sri-tanjung', 'prd-chicken-feet', 3, 27],
+  ['sup-cks', 'prd-cks-beef', 2, 33],
+  ['sup-sri-tanjung', 'prd-chicken-whole', 5, 58],
+  ['sup-cks', 'prd-cks-chicken', 3, 74],
+  ['sup-borneo-meats', 'prd-beef-brisket', 2, 102],
 ];
 
 const purchases: Purchase[] = purchaseSeeds.map(
   ([supplierId, productId, quantity, ago], index) => {
     const product = PRODUCTS.find((p) => p.id === productId)!;
-    const supplier = suppliers.find((s) => s.id === supplierId)!;
-    const verifiedSource =
-      supplier.status === 'certified' || supplier.status === 'verified';
+    const verifiedGoods = product.halalStatus === 'verified';
     return {
       id: `pur-${String(index + 1).padStart(3, '0')}`,
       supplierId,
@@ -449,7 +501,7 @@ const purchases: Purchase[] = purchaseSeeds.map(
         .toISOString()
         .slice(0, 10)
         .replace(/-/g, '')}-${String(index + 1).padStart(3, '0')}`,
-      verifiedSource,
+      verifiedGoods,
     };
   },
 );
@@ -517,7 +569,7 @@ const posts: CommunityPost[] = [
     author: 'Daniel Tan',
     role: 'Kopitiam owner · Gaya Street',
     area: 'Kota Kinabalu',
-    body: 'Question for the group — do you keep separate fryers for fish and chicken? I run a small stall and I am trying to work out a practical setup without buying twice the equipment.',
+    body: 'Question for the group — do you keep separate boards for chicken and beef? I run a small stall and I am trying to work out a practical setup without buying twice the equipment.',
     createdAt: daysAgo(2),
     likes: 18,
   },
@@ -544,7 +596,7 @@ const posts: CommunityPost[] = [
     author: 'Jefri Sulaiman',
     role: 'Food truck · UMS',
     area: 'Kota Kinabalu',
-    body: 'Looking for a verified egg supplier around Sepanggar. Kinabalu Dairy is good but the delivery window clashes with my prep time.',
+    body: 'Looking for a verified chicken supplier around Sepanggar. Sri Tanjung is good but the delivery window clashes with my prep time.',
     createdAt: daysAgo(8),
     likes: 12,
   },
@@ -580,7 +632,7 @@ export const createInitialState = (): AppState => ({
   assessments: [latestAssessmentRecord],
   posts,
   mentorMessages,
-  savedSupplierIds: ['sup-sri-tanjung', 'sup-sabah-fresh'],
+  savedSupplierIds: ['sup-sri-tanjung', 'sup-cks'],
   dismissedAlerts: [],
 });
 

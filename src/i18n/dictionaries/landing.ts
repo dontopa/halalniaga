@@ -43,9 +43,10 @@ const dictionary: Record<string, string> = {
   'The morning run,': 'Rutin pagi,',
   'made': 'kini',
   'traceable.': 'boleh dijejak.',
-  'Fresh chicken, fish, vegetables, eggs and milk are bought often, stored carefully and hard to trace. HALALNiaga starts with the wet ingredients where trust is won or lost every day.':
-    'Ayam segar, ikan, sayur, telur dan susu kerap dibeli dan disimpan dengan teliti, tetapi sukar dijejak. HALALNiaga bermula dengan bahan basah yang menentukan kepercayaan setiap hari.',
+  'Fresh chicken, beef and mutton are bought often, stored carefully and hard to trace. HALALNiaga starts with the two categories where halal risk is highest and trust is won or lost every day.':
+    'Ayam, daging lembu dan kambing segar kerap dibeli dan disimpan dengan teliti, tetapi sukar dijejak. HALALNiaga bermula dengan dua kategori yang paling tinggi risiko halalnya dan menentukan kepercayaan setiap hari.',
   'wet-ingredient suppliers': 'pembekal bahan basah',
+  'poultry & meat suppliers': 'pembekal ayam & daging',
   'Live chickens at a market': 'Ayam hidup di pasar',
   'Fish crates at the Sandakan fish market': 'Peti ikan di pasar ikan Sandakan',
   'Leafy greens and eggs at a Sabah market':
@@ -68,7 +69,8 @@ const dictionary: Record<string, string> = {
   'Foundations': 'Asas',
   'Meat & slaughter': 'Daging & penyembelihan',
   'Ingredients': 'Bahan',
-  'Nearby verified sources': 'Sumber disahkan berhampiran',
+  'Nearby verified sources': 'Barangan disahkan berhampiran',
+  'Nearby verified goods': 'Barangan disahkan berhampiran',
   '3 matches': '3 padanan',
   'Certified': 'Diperakui',
   'Verified': 'Disahkan',
@@ -233,7 +235,8 @@ const dictionary: Record<string, string> = {
   'Request renewal before purchases resume.':
     'Mohon pembaharuan sebelum pembelian diteruskan.',
   '{count} reviews': '{count} ulasan',
-  'Verified source': 'Sumber disahkan',
+  'Verified source': 'Barangan disahkan',
+  'Verified goods': 'Barangan disahkan',
   'Customer verification': 'Pengesahan pelanggan',
   'Scan the stall QR to see the record behind the food.':
     'Imbas kod QR gerai untuk melihat rekod di sebalik makanan.',

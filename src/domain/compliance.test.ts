@@ -98,7 +98,7 @@ describe('getCompliance on the seeded vendor', () => {
       ...state,
       purchases: state.purchases.slice(0, 4).map((purchase) => ({
         ...purchase,
-        verifiedSource: false,
+        verifiedGoods: false,
       })),
     };
     const snapshot = getCompliance(weakState, ASSESSMENT_QUESTIONS, new Date());
@@ -124,11 +124,10 @@ describe('latestAssessment', () => {
 describe('deriveAlerts', () => {
   const state = createInitialState();
 
-  it('surfaces expiring and lapsed supplier certificates', () => {
+  it('surfaces supplier certificates that need renewal', () => {
     const alerts = deriveAlerts(state, today);
-    expect(alerts.some((a) => a.id === 'cert-expired-sup-tawau-sea')).toBe(true);
-    expect(alerts.some((a) => a.id === 'cert-soon-sup-sazarah')).toBe(true);
     expect(alerts.some((a) => a.id === 'cert-soon-sup-sri-tanjung')).toBe(true);
+    expect(alerts.some((a) => a.id === 'unverified-goods')).toBe(true);
   });
 
   it('flags an expired programme inspection', () => {
@@ -136,7 +135,7 @@ describe('deriveAlerts', () => {
     expect(alerts.some((a) => a.id === 'inspection-overdue')).toBe(true);
   });
 
-  it('flags purchases without a verified source', () => {
+  it('flags purchases without verified goods', () => {
     const alerts = deriveAlerts(state, today);
     expect(alerts.some((a) => a.id === 'untraceable-purchases')).toBe(true);
   });
@@ -150,9 +149,9 @@ describe('deriveAlerts', () => {
     expect(alerts.some((a) => a.id === 'inspection-overdue')).toBe(false);
   });
 
-  it('orders critical alerts before warnings', () => {
+  it('orders warnings before info alerts', () => {
     const alerts = deriveAlerts(state, today);
-    expect(alerts[0].severity).toBe('critical');
+    expect(alerts[0].severity).toBe('warning');
   });
 });
 

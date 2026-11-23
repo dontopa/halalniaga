@@ -7,12 +7,12 @@
       "Serve with"
     ],
     "titleEmphasis": "certainty.",
-    "lead": "HALALNiaga is a digital halal ecosystem for small food vendors \u2014 connecting nearby verified suppliers of fresh wet ingredients, practical training and a traceable record customers can scan at the stall.",
+    "lead": "HALALNiaga is a digital halal ecosystem for small food vendors \u2014 connecting goods suppliers with item-level halal status for fresh chicken, beef and mutton, practical training and a traceable record customers can scan at the stall.",
     "ctaPrimary": "Explore the live demo",
     "ctaSecondary": "See how it works",
     "disclaimer": "Programme recognition only. HALALNiaga does not issue halal certification \u2014 that remains with JAKIM and the state Islamic authorities.",
     "chips": [
-      "Wet-market first",
+      "Poultry & meat first",
       "Installable PWA",
       "Works offline"
     ],
@@ -27,7 +27,7 @@
       },
       {
         "value": "05",
-        "label": "Wet-ingredient sources"
+        "label": "Poultry & meat sources"
       },
       {
         "value": "01",
@@ -43,8 +43,8 @@
     },
     {
       "number": "02",
-      "title": "Wet ingredients move faster than paperwork",
-      "body": "Chicken, fish, vegetables, eggs and milk are bought several times a week, often from different stalls. A record built for monthly invoices cannot keep up with a wet market."
+      "title": "Fresh meat moves faster than paperwork",
+      "body": "Chicken, beef and mutton are bought several times a week, often from different stalls. A record built for monthly invoices cannot keep up with a wet market."
     },
     {
       "number": "03",
@@ -59,7 +59,7 @@
     {
       "number": "05",
       "title": "Purchase records do not exist",
-      "body": "Without receipts or supplier references, nobody can prove where the chicken, fish or produce came from."
+      "body": "Without receipts or supplier references, nobody can prove where the chicken, beef or mutton came from."
     },
     {
       "number": "06",
@@ -71,41 +71,20 @@
     {
       "category": "Poultry & meat",
       "examples": "Chicken, beef, mutton",
-      "count": "2 sources",
-      "note": "Slaughter source recorded",
+      "count": "3 suppliers",
+      "note": "Item-level halal status",
       "image": "/images/poultry-market.webp"
-    },
-    {
-      "category": "Seafood",
-      "examples": "Prawns, fish, shellfish",
-      "count": "1 source",
-      "note": "Certificate renewal due",
-      "image": "/images/seafood-market.webp"
-    },
-    {
-      "category": "Produce",
-      "examples": "Kangkung, tomato, shallots",
-      "count": "1 source",
-      "note": "Market-direct sourcing",
-      "image": "/images/produce-market.webp"
-    },
-    {
-      "category": "Dairy & eggs",
-      "examples": "Grade A eggs, fresh milk",
-      "count": "1 source",
-      "note": "Chilled delivery",
-      "image": "/images/wet-market-kk.webp"
     }
   ],
   "modules": [
     {
       "id": "suppliers",
-      "title": "Halal supplier finder",
-      "description": "Search certified and verified suppliers of fresh poultry, meat, seafood, produce, dairy and eggs by area \u2014 with a nearest-first list and a wet-ingredients filter.",
+      "title": "Halal goods finder",
+      "description": "Search goods suppliers for fresh chicken, beef and mutton by area, then check the halal status of each listed item \u2014 because a company certificate does not automatically cover every item.",
       "detail": [
-        "Wet-market focus",
+        "Poultry & meat focus",
         "Nearest first",
-        "Product-level status"
+        "Item-level status"
       ]
     },
     {
@@ -174,7 +153,7 @@
     },
     {
       "title": "Source with evidence",
-      "body": "Find verified suppliers and attach every purchase to a source."
+      "body": "Find goods with verified item-level status and attach every purchase to a source."
     },
     {
       "title": "Assess and correct",
@@ -199,7 +178,7 @@
       "title": "Verification",
       "criteria": [
         "Everything in Participant",
-        "At least 80% of recent purchases from verified suppliers",
+        "At least 80% of recent purchases are verified goods",
         "Self-assessment score of 80% or higher"
       ],
       "recognition": "Participation badge + stall QR code"
@@ -255,7 +234,7 @@
       "benefit": "A QR check at the stall instead of relying on a logo or a rumour."
     },
     {
-      "who": "Verified suppliers",
+      "who": "Goods suppliers",
       "benefit": "A new, reachable market of small vendors looking for trustworthy sources."
     },
     {
@@ -290,7 +269,7 @@
       "priceNote": "For every small vendor",
       "description": "For small vendors who want basic protection and access.",
       "features": [
-        "Directory of nearby halal suppliers",
+        "Directory of nearby goods suppliers",
         "Weekly food-safety and halal reminders",
         "Basic halal food-handling guide",
         "Tips to prevent cross-contamination",
@@ -329,7 +308,7 @@
         "Halal and hygiene self-audit",
         "Help organising documentation and raw-material records",
         "Guidance on applying for halal certification",
-        "Priority access to the supplier directory",
+        "Priority access to the goods supplier directory",
         "Periodic growth assessment and improvement recommendations"
       ],
       "cta": "Talk to a consultant",

@@ -46,7 +46,7 @@ const groups: Array<{ label: string; items: NavItem[] }> = [
     label: 'Workspace',
     items: [
       { to: '/app', label: 'Overview', icon: LayoutDashboard, end: true },
-      { to: '/app/suppliers', label: 'Supplier finder', icon: Store },
+      { to: '/app/suppliers', label: 'Halal goods finder', icon: Store },
       { to: '/app/purchases', label: 'Purchase log', icon: ReceiptText },
     ],
   },
@@ -72,7 +72,7 @@ const groups: Array<{ label: string; items: NavItem[] }> = [
 
 const titles: Record<string, string> = {
   '/app': 'Overview',
-  '/app/suppliers': 'Supplier finder',
+  '/app/suppliers': 'Halal goods finder',
   '/app/purchases': 'Purchase log',
   '/app/academy': 'Halal academy',
   '/app/assessment': 'Self-assessment',

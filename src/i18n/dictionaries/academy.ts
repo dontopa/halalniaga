@@ -6,8 +6,8 @@ const dictionary: Record<string, string> = {
     'Skor {score}%, markah lulus {pass}%. Semak penjelasan, kemudian cuba lagi.',
   'Module 02 · Halal education & training': 'Modul 02 · Pendidikan & latihan halal',
   'Learn the detail that protects the dish.': 'Pelajari perincian yang melindungi hidangan.',
-  'Six short modules built around the decisions a small vendor makes every day. Each ends with a scored quiz; the pass mark is 80%.':
-    'Enam modul pendek dibina mengikut keputusan yang peniaga kecil ambil setiap hari. Setiap modul berakhir dengan kuiz berskor; markah lulus 80%.',
+  'Six short modules built around the decisions a small vendor makes every day. Each one starts with short notes, then a scored quiz; the pass mark is 80%.':
+    'Enam modul pendek dibina mengikut keputusan yang peniaga kecil ambil setiap hari. Setiap modul bermula dengan nota ringkas, kemudian kuiz berskor; markah lulus 80%.',
   '{done} of {total} complete': '{done} daripada {total} selesai',
   Average: 'Purata',
   'Training average': 'Purata latihan',
@@ -37,6 +37,11 @@ const dictionary: Record<string, string> = {
   'Pass mark': 'Markah lulus',
   'Retake the quiz': 'Ulang kuiz',
   'Start the quiz': 'Mulakan kuiz',
+  'Step 1 · Education notes': 'Langkah 1 · Nota pendidikan',
+  'Step 2 · Start the quiz': 'Langkah 2 · Mulakan kuiz',
+  'Step 2 · Retake the quiz': 'Langkah 2 · Ulang kuiz',
+  'Read the notes first, then answer the quiz. The quiz is a learning check, not a professional certification.':
+    'Baca nota terlebih dahulu, kemudian jawab kuiz. Kuiz ini semakan pembelajaran, bukan pensijilan profesional.',
   'The quiz is a learning check, not a professional certification. Completion is recorded in your programme profile.':
     'Kuiz ini semakan pembelajaran, bukan pensijilan profesional. Penyelesaian kuiz direkodkan dalam profil program anda.',
   'Quiz · {title}': 'Kuiz · {title}',
@@ -159,6 +164,7 @@ const dictionary: Record<string, string> = {
     'Tahap program dan tarikh semakan terakhir',
   'Training modules passed and quiz scores': 'Modul latihan yang diluluskan dan skor kuiz',
   'Recent verified supplier records': 'Rekod pembekal disahkan terkini',
+  'Recent verified goods records': 'Rekod barangan disahkan terkini',
   'Latest self-assessment band': 'Gred penilaian kendiri terkini',
   'Inspection date, findings and corrective actions':
     'Tarikh pemeriksaan, penemuan dan tindakan pembetulan',

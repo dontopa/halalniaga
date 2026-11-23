@@ -19,7 +19,7 @@ import {
   Modal,
   Progress,
 } from '@/components/ui';
-import { StatusBadge, TierBadge } from '@/components/badges';
+import { TierBadge } from '@/components/badges';
 import {
   AlertList,
   PageHeader,
@@ -38,6 +38,7 @@ import {
 } from '@/domain/compliance';
 import { ASSESSMENT_QUESTIONS } from '@/domain/seed';
 import { useApp } from '@/domain/store';
+import { summariseGoods } from '@/domain/goods';
 import { TIER_META, type Tier } from '@/domain/types';
 import { useT } from '@/i18n';
 import { cn } from '@/lib/cn';
@@ -51,7 +52,7 @@ const tierRequirements: Record<Tier, string[]> = {
     'Training record attached to the vendor profile',
   ],
   verified: [
-    'At least 80% of recent purchases from verified suppliers',
+    'At least 80% of recent purchases are verified goods',
     'Self-assessment score of 80% or higher',
     'Assessment completed within the last 90 days',
   ],
@@ -359,8 +360,8 @@ export const Monitoring = () => {
               <table className="w-full min-w-[560px] text-left">
                 <thead>
                   <tr className="border-b border-line-soft text-[9px] uppercase tracking-[0.12em] text-ink-3">
-                    <th className="px-5 py-2.5 font-medium">{t('Supplier')}</th>
-                    <th className="px-3 py-2.5 font-medium">{t('Status')}</th>
+                    <th className="px-5 py-2.5 font-medium">{t('Goods supplier')}</th>
+                    <th className="px-3 py-2.5 font-medium">{t('Verified goods')}</th>
                     <th className="px-3 py-2.5 font-medium">
                       {t('Valid until')}
                     </th>
@@ -381,7 +382,21 @@ export const Monitoring = () => {
                         </p>
                       </td>
                       <td className="px-3 py-3">
-                        <StatusBadge status={supplier.status} />
+                        {(() => {
+                          const counts = summariseGoods(
+                            state.products.filter(
+                              (product) => product.supplierId === supplier.id,
+                            ),
+                          );
+                          return (
+                            <span className="text-[10.5px] font-medium text-forest-700">
+                              {t('{verified}/{total} verified', {
+                                verified: counts.verified,
+                                total: counts.total,
+                              })}
+                            </span>
+                          );
+                        })()}
                       </td>
                       <td className="px-3 py-3 text-[10.5px] text-ink-2">
                         {formatDate(supplier.validUntil)}

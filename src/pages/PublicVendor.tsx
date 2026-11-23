@@ -18,7 +18,7 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import { Wordmark } from '@/components/Logo';
 import { Badge } from '@/components/ui';
-import { StatusBadge, TierBadge } from '@/components/badges';
+import { TierBadge } from '@/components/badges';
 import {
   daysBetween,
   formatDate,
@@ -28,6 +28,7 @@ import {
 import { ASSESSMENT_QUESTIONS, TRAINING_MODULES } from '@/domain/seed';
 import { TIER_META } from '@/domain/types';
 import { useApp } from '@/domain/store';
+import { summariseGoods } from '@/domain/goods';
 import { useT } from '@/i18n';
 import { LanguageToggle } from '@/i18n/LanguageToggle';
 
@@ -83,6 +84,9 @@ export const PublicVendor = () => {
         supplier,
         lastPurchase: last?.purchasedAt ?? null,
         count: purchases.length,
+        counts: summariseGoods(
+          state.products.filter((product) => product.supplierId === id),
+        ),
         evidence: purchases
           .map((purchase) => purchase.evidencePhoto)
           .filter((photo): photo is string => Boolean(photo))
@@ -338,16 +342,16 @@ export const PublicVendor = () => {
               <div className="flex items-center justify-between border-b border-line-soft px-5 py-4">
                 <div>
                   <h2 className="text-[13px] font-semibold text-ink">
-                    {t('Verified source records')}
+                    {t('Verified goods records')}
                   </h2>
                   <p className="mt-0.5 text-[10.5px] text-ink-3">
-                    {t('Suppliers recorded against recent purchases.')}
+                    {t('Goods suppliers recorded against recent purchases.')}
                   </p>
                 </div>
                 <TrendingUp className="h-4 w-4 text-forest-700" />
               </div>
               <ul className="divide-y divide-line-soft">
-                {suppliersUsed.map(({ supplier, lastPurchase, count, evidence, manual }) => (
+                {suppliersUsed.map(({ supplier, lastPurchase, count, counts, evidence, manual }) => (
                   <li key={supplier!.id} className="px-5 py-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -356,7 +360,12 @@ export const PublicVendor = () => {
                           {supplier!.name}
                         </p>
                       </div>
-                      <StatusBadge status={supplier!.status} />
+                      <span className="text-[10px] font-medium text-forest-700">
+                        {t('{verified}/{total} verified', {
+                          verified: counts.verified,
+                          total: counts.total,
+                        })}
+                      </span>
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 pl-5 text-[9.5px] text-ink-3">
                       <span>{t('{count} recorded purchases', { count })}</span>
@@ -472,7 +481,7 @@ export const PublicVendor = () => {
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-ink-2">
                 {t(
-                  'The vendor has completed programme training, recorded purchases from verified suppliers and completed a self-assessment. The record is maintained through periodic programme checks.',
+                  'The vendor has completed programme training, recorded purchases of verified goods and completed a self-assessment. The record is maintained through periodic programme checks.',
                 )}
               </p>
               <p className="mt-3 text-[10.5px] font-medium leading-relaxed text-forest-900">

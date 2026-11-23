@@ -27,6 +27,7 @@ const dictionary: Record<string, string> = {
   Support: 'Sokongan',
   Overview: 'Gambaran keseluruhan',
   'Supplier finder': 'Carian pembekal',
+  'Halal goods finder': 'Carian barangan halal',
   'Purchase log': 'Log pembelian',
   'Halal academy': 'Akademi halal',
   'Self-assessment': 'Penilaian kendiri',
@@ -57,11 +58,20 @@ const dictionary: Record<string, string> = {
   'Independently inspected and re-assessed on a rolling cycle.':
     'Diperiksa secara bebas dan dinilai semula secara berkala.',
 
-  // Supplier status labels
-  'Halal certified': 'Diperakui halal',
-  'Verified source': 'Sumber disahkan',
-  'Pending verification': 'Menunggu pengesahan',
-  'Certificate lapsed': 'Sijil tamat tempoh',
+  // Goods status labels
+  'Goods supplier': 'Pembekal barangan',
+  'Verified goods': 'Barangan disahkan',
+  'Under review': 'Dalam semakan',
+  'Not verified': 'Belum disahkan',
+  'Goods verification status': 'Pengesahan Status Barangan',
+  'Halal verification is given for the specific goods or products obtained from a supplier, and is not recognition of the entire premises or shop. Users must check the status of each item individually before making a purchase.':
+    'Pengesahan halal diberikan berdasarkan barangan atau produk tertentu yang diperolehi daripada pembekal, dan bukannya pengiktirafan terhadap keseluruhan premis atau kedai. Pengguna perlu menyemak status setiap barangan secara individu sebelum membuat pembelian.',
+  'Goods have accepted halal verification evidence.':
+    'Barangan mempunyai bukti pengesahan halal yang diterima.',
+  'Evidence or documents are still being reviewed.':
+    'Bukti atau dokumen masih dalam proses semakan.',
+  'There is not enough halal verification evidence.':
+    'Tiada bukti pengesahan halal yang mencukupi.',
 
   // Alerts and shared UI
   'No open alerts. Your records are current.':

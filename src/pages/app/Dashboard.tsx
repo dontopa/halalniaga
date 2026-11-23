@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   BadgeCheck,
   BellRing,
-  Check,
   Copy,
   GraduationCap,
   PackageOpen,
@@ -132,7 +131,7 @@ export const Dashboard = () => {
       const verified = state.purchases
         .filter((purchase) => {
           const date = new Date(purchase.purchasedAt);
-          return date >= start && date < end && purchase.verifiedSource;
+          return date >= start && date < end && purchase.verifiedGoods;
         })
         .reduce((sum, purchase) => sum + purchase.amount, 0);
       return {
@@ -152,6 +151,8 @@ export const Dashboard = () => {
     state.suppliers.find((supplier) => supplier.id === id)?.shortName ?? '—';
   const productName = (id: string) =>
     state.products.find((product) => product.id === id)?.name ?? '—';
+  const productStatus = (id: string) =>
+    state.products.find((product) => product.id === id)?.halalStatus ?? 'unverified';
 
   const nextAction = snapshot.gaps[0];
 
@@ -277,7 +278,7 @@ export const Dashboard = () => {
           label={t('Verified sourcing')}
           value={`${snapshot.sourcingPct}%`}
           hint={t('{verified} of {total} recorded purchases are traceable.', {
-            verified: state.purchases.filter((purchase) => purchase.verifiedSource)
+            verified: state.purchases.filter((purchase) => purchase.verifiedGoods)
               .length,
             total: state.purchases.length,
           })}
@@ -290,7 +291,7 @@ export const Dashboard = () => {
           hint={
             alerts.length
               ? t(
-                  'Certificates, assessments and inspections that need action.',
+                  'Certificates, goods, assessments and inspections that need action.',
                 )
               : t('Nothing needs action right now.')
           }
@@ -302,7 +303,7 @@ export const Dashboard = () => {
       <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-forest-200 bg-forest-50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <img
-            src={images.produce}
+            src={images.poultry}
             alt=""
             loading="lazy"
             className="h-12 w-12 shrink-0 rounded-xl object-cover"
@@ -313,7 +314,7 @@ export const Dashboard = () => {
             </p>
             <p className="mt-0.5 text-[10.5px] leading-relaxed text-ink-3">
               {t(
-                '5 nearby suppliers for poultry, meat, seafood, produce, dairy and eggs.',
+                '3 nearby goods suppliers for fresh chicken, beef and mutton.',
               )}
             </p>
           </div>
@@ -399,7 +400,7 @@ export const Dashboard = () => {
             <CardHeader
               title={t('Sourcing activity')}
               description={t(
-                'Recorded spend and the share backed by a verified source, last six months.',
+                'Recorded spend and the share backed by verified goods, last six months.',
               )}
               action={
                 <Badge tone="forest">
@@ -439,7 +440,7 @@ export const Dashboard = () => {
                     }}
                     formatter={(value, name) => [
                       `RM ${Number(value).toFixed(0)}`,
-                      name === 'verified' ? t('Verified source') : t('All spend'),
+                      name === 'verified' ? t('Verified goods') : t('All spend'),
                     ]}
                   />
                   <Area
@@ -467,7 +468,7 @@ export const Dashboard = () => {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-4 rounded-full bg-gold-500" />{' '}
-                {t('Verified source')}
+                {t('Verified goods')}
               </span>
             </div>
           </Card>
@@ -489,9 +490,9 @@ export const Dashboard = () => {
               <table className="w-full min-w-[540px] text-left">
                 <thead>
                   <tr className="border-b border-line-soft text-[9.5px] uppercase tracking-[0.13em] text-ink-3">
-                    <th className="px-5 py-2.5 font-medium">{t('Product')}</th>
-                    <th className="px-3 py-2.5 font-medium">{t('Supplier')}</th>
-                    <th className="px-3 py-2.5 font-medium">{t('Source')}</th>
+                    <th className="px-5 py-2.5 font-medium">{t('Goods')}</th>
+                    <th className="px-3 py-2.5 font-medium">{t('Goods supplier')}</th>
+                    <th className="px-3 py-2.5 font-medium">{t('Goods status')}</th>
                     <th className="px-3 py-2.5 text-right font-medium">
                       {t('Amount')}
                     </th>
@@ -515,15 +516,7 @@ export const Dashboard = () => {
                         {supplierName(purchase.supplierId)}
                       </td>
                       <td className="px-3 py-3">
-                        {purchase.verifiedSource ? (
-                          <span className="inline-flex items-center gap-1 text-[10.5px] text-forest-700">
-                            <Check className="h-3 w-3" /> {t('Verified')}
-                          </span>
-                        ) : (
-                          <span className="text-[10.5px] text-warn">
-                            {t('Unverified')}
-                          </span>
-                        )}
+                        <StatusBadge status={productStatus(purchase.productId)} />
                       </td>
                       <td className="px-3 py-3 text-right font-mono text-[11px] text-ink">
                         RM {purchase.amount.toFixed(2)}

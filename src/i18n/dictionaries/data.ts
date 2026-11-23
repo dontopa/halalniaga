@@ -9,18 +9,20 @@ const dictionary: Record<string, string> = {
   'confidence.': 'yakin.',
   'Serve with': 'Hidang dengan',
   'certainty.': 'pasti.',
-  'HALALNiaga is a digital halal ecosystem for small food vendors — connecting nearby verified suppliers of fresh wet ingredients, practical training and a traceable record customers can scan at the stall.':
-    'HALALNiaga ialah ekosistem halal digital untuk peniaga makanan kecil. Peniaga dapat mencari pembekal bahan basah segar yang disahkan berdekatan, mengikuti latihan praktikal, dan menyimpan rekod boleh dijejak yang boleh diimbas pelanggan di gerai.',
+  'HALALNiaga is a digital halal ecosystem for small food vendors — connecting goods suppliers with item-level halal status for fresh chicken, beef and mutton, practical training and a traceable record customers can scan at the stall.':
+    'HALALNiaga ialah ekosistem halal digital untuk peniaga makanan kecil. Peniaga dapat mencari pembekal barangan dengan status halal peringkat barangan untuk ayam, daging lembu dan kambing segar, mengikuti latihan praktikal, dan menyimpan rekod boleh dijejak yang boleh diimbas pelanggan di gerai.',
   'Explore the live demo': 'Lihat demo langsung',
   'See how it works': 'Lihat cara ia berfungsi',
   'Programme recognition only. HALALNiaga does not issue halal certification — that remains with JAKIM and the state Islamic authorities.':
     'HALALNiaga hanya memberikan pengiktirafan program, bukan pensijilan halal. Pensijilan halal kekal di bawah JAKIM dan pihak berkuasa agama Islam negeri.',
   'Wet-market first': 'Pasar basah dahulu',
+  'Poultry & meat first': 'Ayam & daging dahulu',
   'Installable PWA': 'PWA boleh dipasang',
   'Works offline': 'Berfungsi luar talian',
   'Integrated modules': 'Modul bersepadu',
   'Recognition tiers': 'Tahap pengiktirafan',
   'Wet-ingredient sources': 'Sumber bahan basah',
+  'Poultry & meat sources': 'Sumber ayam & daging',
   'Shared record': 'Rekod dikongsi',
 
   // Problems
@@ -34,20 +36,22 @@ const dictionary: Record<string, string> = {
   'A small stall assumes the official process is too complex or expensive to even explore.':
     'Peniaga kecil menganggap proses rasmi terlalu rumit atau mahal, jadi tidak cuba langsung.',
   'Purchase records do not exist': 'Rekod pembelian tiada',
-  'Without receipts or supplier references, nobody can prove where the chicken, fish or produce came from.':
-    'Tanpa resit atau rujukan pembekal, tiada siapa dapat membuktikan dari mana ayam, ikan atau sayur itu datang.',
+  'Without receipts or supplier references, nobody can prove where the chicken, beef or mutton came from.':
+    'Tanpa resit atau rujukan pembekal, tiada siapa dapat membuktikan dari mana ayam, daging lembu atau kambing itu datang.',
   'Cross-contamination is invisible': 'Pencemaran silang tidak kelihatan',
   'Cutting boards, knives and oil are shared every day with no documentation or proper control. The problem is plain when a knife used for raw chicken goes straight to the vegetables without being cleaned.':
     'Papan pemotong, pisau dan minyak dikongsi setiap hari tanpa ada sebarang dokumentasi atau kawalan yang betul. Isu ini jelas kelihatan apabila pisau yang digunakan untuk memotong ayam mentah terus dipakai untuk memotong sayur tanpa dibersihkan terlebih dahulu.',
-  'Wet ingredients move faster than paperwork':
-    'Bahan basah bergerak lebih pantas daripada dokumen',
-  'Chicken, fish, vegetables, eggs and milk are bought several times a week, often from different stalls. A record built for monthly invoices cannot keep up with a wet market.':
-    'Ayam, ikan, sayur, telur dan susu dibeli beberapa kali seminggu, selalunya daripada gerai berbeza. Rekod yang dibina untuk invois bulanan tidak mampu mengikut rentak pasar basah.',
+  'Fresh meat moves faster than paperwork':
+    'Daging segar bergerak lebih pantas daripada dokumen',
+  'Chicken, beef and mutton are bought several times a week, often from different stalls. A record built for monthly invoices cannot keep up with a wet market.':
+    'Ayam, daging lembu dan kambing dibeli beberapa kali seminggu, selalunya daripada gerai berbeza. Rekod yang dibina untuk invois bulanan tidak mampu mengikut rentak pasar basah.',
 
   // Wet-ingredient cards
   'Poultry & meat': 'Ayam & daging',
   'Chicken, beef, mutton': 'Ayam, daging lembu, kambing',
   '2 sources': '2 sumber',
+  '3 suppliers': '3 pembekal',
+  'Item-level halal status': 'Status halal peringkat barangan',
   'Slaughter source recorded': 'Sumber penyembelihan direkodkan',
   Seafood: 'Makanan laut',
   'Prawns, fish, shellfish': 'Udang, ikan, kerang-kerangan',
@@ -61,12 +65,17 @@ const dictionary: Record<string, string> = {
   'Chilled delivery': 'Penghantaran sejuk',
 
   // Module cards
+  'Halal goods finder': 'Carian barangan halal',
+  'Search goods suppliers for fresh chicken, beef and mutton by area, then check the halal status of each listed item — because a company certificate does not automatically cover every item.':
+    'Cari pembekal barangan untuk ayam, daging lembu dan kambing segar mengikut kawasan, kemudian semak status halal setiap barangan yang tersenarai kerana sijil syarikat tidak semestinya merangkumi setiap barang.',
+  'Poultry & meat focus': 'Fokus ayam & daging',
+  'Nearest first': 'Terdekat dahulu',
+  'Product-level status': 'Status peringkat produk',
+  'Item-level status': 'Status peringkat barangan',
   'Halal supplier finder': 'Carian pembekal halal',
   'Search certified and verified suppliers of fresh poultry, meat, seafood, produce, dairy and eggs by area — with a nearest-first list and a wet-ingredients filter.':
     'Cari pembekal ayam, daging, makanan laut, hasil segar, tenusu dan telur yang diperakui dan disahkan mengikut kawasan. Senarai disusun dari yang terdekat, dengan penapis bahan basah.',
   'Wet-market focus': 'Fokus pasar basah',
-  'Nearest first': 'Terdekat dahulu',
-  'Product-level status': 'Status peringkat produk',
   'Halal education & training': 'Pendidikan & latihan halal',
   'Six short modules written for busy stalls — foundations, slaughter, ingredients, separation, storage and records.':
     'Enam modul pendek untuk gerai yang sibuk: asas, penyembelihan, bahan, pengasingan, penyimpanan dan rekod.',
@@ -108,8 +117,8 @@ const dictionary: Record<string, string> = {
   'Six practical modules, then a scored quiz for each one.':
     'Enam modul praktikal, kemudian satu kuiz bermarkah bagi setiap modul.',
   'Source with evidence': 'Beli dengan bukti',
-  'Find verified suppliers and attach every purchase to a source.':
-    'Cari pembekal yang disahkan dan kaitkan setiap pembelian dengan sumbernya.',
+  'Find goods with verified item-level status and attach every purchase to a source.':
+    'Cari barangan dengan status peringkat barangan yang disahkan dan kaitkan setiap pembelian dengan sumbernya.',
   'Assess and correct': 'Nilai dan perbaiki',
   'Run the self-assessment, see the weakest control, close the gap.':
     'Jalankan penilaian kendiri, kenal pasti kawalan paling lemah, kemudian baiki.',
@@ -127,8 +136,8 @@ const dictionary: Record<string, string> = {
     'Rekod latihan ditandatangani oleh program',
   'Certificate of completion': 'Sijil penyempurnaan',
   'Everything in Participant': 'Semua keperluan Peserta',
-  'At least 80% of recent purchases from verified suppliers':
-    'Sekurang-kurangnya 80% pembelian terkini daripada pembekal yang disahkan',
+  'At least 80% of recent purchases are verified goods':
+    'Sekurang-kurangnya 80% pembelian terkini ialah barangan yang disahkan',
   'Self-assessment score of 80% or higher':
     'Skor penilaian kendiri 80% ke atas',
   'Participation badge + stall QR code': 'Lencana penyertaan + kod QR gerai',
@@ -155,7 +164,7 @@ const dictionary: Record<string, string> = {
     'Untuk peniaga yang mahu mengurus operasi dengan lebih tersusun.',
   'For vendors who want fuller guidance and monitoring.':
     'Untuk peniaga yang mahu bimbingan dan pemantauan lebih menyeluruh.',
-  'Directory of nearby halal suppliers': 'Direktori pembekal halal berdekatan',
+  'Directory of nearby goods suppliers': 'Direktori pembekal barangan berdekatan',
   'Weekly food-safety and halal reminders':
     'Peringatan keselamatan makanan dan halal setiap minggu',
   'Basic halal food-handling guide': 'Panduan asas pengendalian makanan halal',
@@ -182,8 +191,8 @@ const dictionary: Record<string, string> = {
     'Bantuan menyusun dokumentasi dan rekod bahan mentah',
   'Guidance on applying for halal certification':
     'Bimbingan permohonan pensijilan halal',
-  'Priority access to the supplier directory':
-    'Akses keutamaan kepada direktori pembekal',
+  'Priority access to the goods supplier directory':
+    'Akses keutamaan kepada direktori pembekal barangan',
   'Periodic growth assessment and improvement recommendations':
     'Penilaian perkembangan dan cadangan penambahbaikan berkala',
   'Start free': 'Mula percuma',
@@ -207,7 +216,8 @@ const dictionary: Record<string, string> = {
   'Muslim consumers': 'Pengguna Muslim',
   'A QR check at the stall instead of relying on a logo or a rumour.':
     'Semakan QR di gerai, bukan bergantung pada logo atau khabar angin.',
-  'Verified suppliers': 'Pembekal disahkan',
+  'Goods suppliers': 'Pembekal barangan',
+  'Verified suppliers': 'Pembekal barangan disahkan',
   'A new, reachable market of small vendors looking for trustworthy sources.':
     'Pasaran baharu yang boleh dihubungi, terdiri daripada peniaga kecil yang mencari sumber dipercayai.',
   'Authorities & programme officers': 'Pihak berkuasa & pegawai program',
@@ -246,6 +256,8 @@ const dictionary: Record<string, string> = {
   'Bulk spices': 'Rempah pukal',
   'Local importer': 'Pengimport tempatan',
   'Product-level records': 'Rekod peringkat produk',
+  Supermarket: 'Pasar raya',
+  'Mixed brands': 'Pelbagai jenama',
   'Small-batch': 'Kelompok kecil',
   'No alcohol': 'Tanpa alkohol',
   'Farm-to-bottle': 'Dari ladang ke botol',
@@ -260,8 +272,19 @@ const dictionary: Record<string, string> = {
   /* ------------------------------------------------------------------ */
   'Fresh whole chicken': 'Ayam segar seekor',
   'Boneless chicken breast': 'Dada ayam tanpa tulang',
+  'Chicken feet': 'Kaki ayam',
   'Beef brisket': 'Daging lembu brisket',
   'Mutton curry cut': 'Kambing potong kari',
+  'Minced beef': 'Daging lembu kisar',
+  'Ayam segar (Produk A)': 'Ayam segar (Produk A)',
+  'Daging lembu (Produk B)': 'Daging lembu (Produk B)',
+  'Produk ayam (Produk C)': 'Produk ayam (Produk C)',
+  'Fresh chicken (Product A)': 'Ayam segar (Produk A)',
+  'Beef (Product B)': 'Daging lembu (Produk B)',
+  'Chicken product (Product C)': 'Produk ayam (Produk C)',
+  'Example display — not an endorsement of CKS premises.':
+    'Contoh paparan — bukan pengesahan status premis CKS.',
+  'Added by vendor': 'Ditambah oleh peniaga',
   'Kangkung (water spinach)': 'Kangkung',
   'Local tomatoes': 'Tomato tempatan',
   Shallots: 'Bawang merah',
@@ -282,10 +305,10 @@ const dictionary: Record<string, string> = {
     'Daging mentah dan makanan sedia dimakan menggunakan papan, pisau dan bekas berasingan.',
   'Cross-contamination is the most common avoidable halal risk in small kitchens.':
     'Pencemaran silang ialah risiko halal yang paling biasa dan boleh dielakkan di dapur kecil.',
-  'Every main ingredient comes from a supplier whose halal status I can show.':
-    'Setiap bahan utama datang daripada pembekal yang status halalnya boleh saya tunjukkan.',
-  'A supplier certificate, a verified programme record, or a signed declaration all count.':
-    'Sijil pembekal, rekod program yang disahkan, atau akuan bertandatangan semuanya diterima.',
+  'Every main ingredient comes from a supplier whose item-level halal status I can show.':
+    'Setiap bahan utama datang daripada pembekal yang status halal peringkat barangan boleh saya tunjukkan.',
+  'A product certificate, a verified programme record, or a signed declaration all count.':
+    'Sijil produk, rekod program yang disahkan, atau akuan bertandatangan semuanya diterima.',
   'My purchase records and receipts for the last 30 days are complete.':
     'Rekod pembelian dan resit saya untuk 30 hari lepas lengkap.',
   'Records make it possible to trace an ingredient back to its source.':
@@ -552,14 +575,14 @@ const dictionary: Record<string, string> = {
   'Food truck · UMS': 'Trak makanan · UMS',
   'Sharing a small win: Sri Tanjung now sends the slaughterhouse certificate with every invoice. My inspection last week took 20 minutes because everything was already filed.':
     'Berkongsi kejayaan kecil: Sri Tanjung kini menghantar sijil rumah sembelih bersama setiap invois. Pemeriksaan saya minggu lepas hanya 20 minit kerana semuanya sudah difailkan.',
-  'Question for the group — do you keep separate fryers for fish and chicken? I run a small stall and I am trying to work out a practical setup without buying twice the equipment.':
-    'Soalan untuk semua: adakah anda menggunakan penggoreng berasingan untuk ikan dan ayam? Saya ada gerai kecil dan sedang mencari cara praktikal tanpa perlu membeli dua set peralatan.',
+  'Question for the group — do you keep separate boards for chicken and beef? I run a small stall and I am trying to work out a practical setup without buying twice the equipment.':
+    'Soalan untuk semua: adakah anda menggunakan papan berasingan untuk ayam dan daging lembu? Saya ada gerai kecil dan sedang mencari cara praktikal tanpa perlu membeli dua set peralatan.',
   'Reminder: certificate checks are now product-level, not just company-level. If a supplier changes product lines, ask for the updated certificate scope.':
     'Peringatan: semakan sijil kini pada peringkat produk, bukan sekadar peringkat syarikat. Jika pembekal menukar produk yang dibekalkan, minta skop sijil yang dikemas kini.',
   'The QR sticker changed how customers talk to me. They scan, see the training record, and ask fewer suspicious questions. It feels good to be trusted.':
     'Pelekat QR mengubah cara pelanggan bercakap dengan saya. Mereka mengimbas, melihat rekod latihan, dan tidak lagi bertanya dengan ragu. Seronok apabila dipercayai.',
-  'Looking for a verified egg supplier around Sepanggar. Kinabalu Dairy is good but the delivery window clashes with my prep time.':
-    'Mencari pembekal telur yang disahkan di sekitar Sepanggar. Kinabalu Dairy bagus tetapi waktu penghantaran bercanggah dengan waktu persiapan saya.',
+  'Looking for a verified chicken supplier around Sepanggar. Sri Tanjung is good but the delivery window clashes with my prep time.':
+    'Mencari pembekal ayam yang disahkan di sekitar Sepanggar. Sri Tanjung bagus tetapi waktu penghantaran bercanggah dengan waktu persiapan saya.',
 
   'Assalamualaikum Kak Nur. I saw your last self-assessment — storage temperature was the only amber item. Want me to walk you through a simple chiller checklist?':
     'Assalamualaikum Kak Nur. Saya lihat penilaian kendiri terakhir akak. Suhu penyimpanan satu-satunya perkara yang masih kuning. Mahu saya tunjukkan semakan peti sejuk yang mudah?',
@@ -578,6 +601,58 @@ const dictionary: Record<string, string> = {
     'Sebelum lawatan: failkan resit 30 hari lepas, labelkan bekas yang telah dibuka, dan letakkan sijil latihan di tempat yang mudah dilihat. Pegawai menilai sama ada anda konsisten, bukan sempurna. Tunjukkan cara anda membaiki sesuatu isu.',
   'That is a good question. For your stall, the practical first step is to write down what you currently do for source, storage and separation, then fix the weakest link. I can review a short checklist with you — send me a photo of your prep area and chiller layout.':
     'Soalan yang bagus. Untuk gerai anda, mulakan dengan mencatat apa yang anda lakukan sekarang untuk sumber, penyimpanan dan pengasingan, kemudian baiki bahagian paling lemah. Saya boleh semak senarai semak ringkas bersama anda. Hantar gambar ruang penyediaan dan susunan peti sejuk.',
+
+  /* ------------------------------------------------------------------ */
+  /* Module education notes (seed.ts)                                   */
+  /* ------------------------------------------------------------------ */
+  'Halal is more than ingredients':
+    'Halal lebih daripada sekadar bahan',
+  'Halal covers the source, the slaughter, the ingredients, and the way food is handled, stored and served. A dish can avoid pork and alcohol and still fail on contamination or an unverified ingredient.':
+    'Halal merangkumi sumber, penyembelihan, bahan, serta cara makanan dikendalikan, disimpan dan dihidangkan. Satu hidangan boleh bebas daripada babi dan alkohol tetapi masih gagal dari segi pencemaran atau bahan yang belum disahkan.',
+  'Know where certification sits':
+    'Fahami kedudukan pensijilan',
+  'JAKIM or a recognised state Islamic authority issues Malaysian halal certification. HALALNiaga recognition records participation and evidence; it is not a halal certificate.':
+    'JAKIM atau pihak berkuasa Islam negeri yang diiktiraf mengeluarkan pensijilan halal Malaysia. Pengiktirafan HALALNiaga merekodkan penyertaan dan bukti; ia bukan sijil halal.',
+  'Follow the animal back to its source':
+    'Jejak haiwan kembali kepada sumbernya',
+  'For chicken, beef and mutton, the strongest evidence is a valid certificate that names the product and the slaughterhouse. Keep it with the purchase record.':
+    'Bagi ayam, daging lembu dan kambing, bukti paling kukuh ialah sijil sah yang menamakan barangan dan rumah sembelih. Simpan bersama rekod pembelian.',
+  'What to do when evidence is missing':
+    'Apa perlu dibuat jika bukti tiada',
+  'Unlabelled frozen meat or a receipt with no supplier details is not proof. Treat it as unverified, pause the purchase, and ask the supplier for documents before using it.':
+    'Daging beku tanpa label atau resit tanpa butiran pembekal bukan bukti. Anggap ia belum disahkan, hentikan pembelian, dan minta dokumen daripada pembekal sebelum menggunakannya.',
+  'Read the label for what is not named':
+    'Baca label untuk perkara yang tidak dinyatakan',
+  'Gelatine, emulsifiers such as E471, and flavourings can come from animal or plant sources. A code alone rarely tells you which, so check the manufacturer’s evidence.':
+    'Gelatin, pengemulsi seperti E471 dan perisa boleh berasal daripada haiwan atau tumbuhan. Kod sahaja jarang memberitahu sumbernya, jadi semak bukti daripada pengeluar.',
+  'When in doubt, verify':
+    'Jika ragu, sahkan',
+  'An unclear additive is not automatically haram, but it is not verified either. Ask the supplier for a product certificate or choose a product with accepted evidence.':
+    'Bahan tambahan yang tidak jelas bukan automatik haram, tetapi ia juga belum disahkan. Minta sijil produk daripada pembekal atau pilih barangan yang mempunyai bukti diterima.',
+  'Separate by colour and by order':
+    'Asingkan mengikut warna dan urutan',
+  'Use colour-coded boards and knives for raw meat, produce and cooked food. Work from the least to the most contaminated, and clean and sanitise between tasks.':
+    'Gunakan papan dan pisau berwarna untuk daging mentah, hasil segar dan makanan masak. Bekerja dari yang paling kurang tercemar ke yang paling tercemar, dan bersihkan serta sanitasi antara tugasan.',
+  'Shared oil and shared tools':
+    'Minyak dan peralatan yang dikongsi',
+  'Frying oil, cloths and sinks can carry contamination from one item to another. Keep a change schedule and never fry a non-halal item in halal oil.':
+    'Minyak goreng, kain dan sink boleh memindahkan pencemaran dari satu barangan ke barangan lain. Simpan jadual penukaran dan jangan goreng barangan tidak halal dalam minyak halal.',
+  'Keep food identifiable':
+    'Pastikan makanan boleh dikenal pasti',
+  'Store raw food covered, labelled and at the right temperature: chilled stock below 4°C and frozen stock below -18°C. Use First In, First Out so older stock is used first.':
+    'Simpan makanan mentah bertutup, berlabel dan pada suhu betul: stok sejuk di bawah 4°C dan stok beku di bawah -18°C. Gunakan Masuk Dahulu, Keluar Dahulu supaya stok lama digunakan dulu.',
+  'Discard what you cannot identify':
+    'Buang apa yang tidak dapat dikenal pasti',
+  'An unlabelled container cannot be verified as halal or safe. If you cannot identify and date it, discard it rather than guess.':
+    'Bekas tanpa label tidak dapat disahkan halal atau selamat. Jika anda tidak dapat mengenal pasti dan menarikhkannya, buang daripada meneka.',
+  'Four fields make a record useful':
+    'Empat ruangan menjadikan rekod berguna',
+  'Write down the supplier, the item, the quantity and the date. Add the receipt number or a photo so the record can be checked later.':
+    'Catat pembekal, barangan, kuantiti dan tarikh. Tambah nombor resit atau gambar supaya rekod boleh disemak kemudian.',
+  'The record is the evidence':
+    'Rekod ialah buktinya',
+  'A receipt alone does not make food halal. The record links each item to a source and a status, which is what an inspector or a customer can verify.':
+    'Resit semata-mata tidak menjadikan makanan halal. Rekod menghubungkan setiap barangan dengan sumber dan status, dan itulah yang boleh disahkan oleh pemeriksa atau pelanggan.',
 };
 
 export default dictionary;

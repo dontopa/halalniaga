@@ -458,8 +458,8 @@ export const AdminEditor = () => {
             {tab === 'suppliers' && (
               <Card className="mt-4">
                 <CardHeader
-                  title={t('Suppliers')}
-                  description={t('Edit supplier details. Keep the existing IDs.')}
+                  title={t('Goods suppliers')}
+                  description={t('Edit goods supplier details. Keep the existing IDs.')}
                   action={<Badge tone="neutral">{suppliers.length}</Badge>}
                 />
                 <div className="space-y-2 p-4">
@@ -471,7 +471,7 @@ export const AdminEditor = () => {
                       <summary className="cursor-pointer list-none px-4 py-3 text-[12px] font-medium text-ink">
                         {supplier.name}{' '}
                         <span className="ml-1 font-mono text-[9px] text-ink-3">
-                          {supplier.status}
+                          {supplier.certificateNo ?? t('No certificate')}
                         </span>
                       </summary>
                       <div className="grid gap-3 border-t border-line-soft p-4 sm:grid-cols-2">
@@ -500,22 +500,6 @@ export const AdminEditor = () => {
                             ].map((area) => (
                               <option key={area}>{area}</option>
                             ))}
-                          </Select>
-                        </Field>
-                        <Field label={t('Certificate status')}>
-                          <Select
-                            aria-label={t('Certificate status')}
-                            value={supplier.status}
-                            onChange={(event) =>
-                              updateSupplier(index, {
-                                status: event.target.value,
-                              })
-                            }
-                          >
-                            <option value="certified">{t('Certified')}</option>
-                            <option value="verified">{t('Verified')}</option>
-                            <option value="pending">{t('Pending')}</option>
-                            <option value="expired">{t('Lapsed')}</option>
                           </Select>
                         </Field>
                         {field('Certificate no.', supplier.certificateNo ?? '', (value) =>
@@ -617,9 +601,9 @@ export const AdminEditor = () => {
                         {field('Unit', product.unit ?? '', (value) =>
                           updateProduct(index, { unit: value }),
                         )}
-                        <Field label={t('Halal status')}>
+                        <Field label={t('Goods verification status')}>
                           <Select
-                            aria-label={t('Halal status')}
+                            aria-label={t('Goods verification status')}
                             value={product.halalStatus}
                             onChange={(event) =>
                               updateProduct(index, {
@@ -627,10 +611,9 @@ export const AdminEditor = () => {
                               })
                             }
                           >
-                            <option value="certified">{t('Certified')}</option>
-                            <option value="verified">{t('Verified')}</option>
-                            <option value="pending">{t('Pending')}</option>
-                            <option value="expired">{t('Lapsed')}</option>
+                            <option value="verified">{t('Verified goods')}</option>
+                            <option value="pending">{t('Under review')}</option>
+                            <option value="unverified">{t('Not verified')}</option>
                           </Select>
                         </Field>
                         {field('Category', product.category ?? '', (value) =>

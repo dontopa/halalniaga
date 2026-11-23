@@ -35,21 +35,17 @@ interface ScanEntry {
 }
 
 const advice: Record<Product['halalStatus'], { title: string; body: string }> = {
-  certified: {
-    title: 'Certified product',
-    body: 'This product is covered by a valid halal certificate. File the receipt with your purchase record and check the certificate scope again at renewal.',
-  },
   verified: {
-    title: 'Verified source',
-    body: 'The supplier is verified by the programme. Confirm that the certificate scope covers the exact product you bought, not only the supplier company.',
+    title: 'Verified goods',
+    body: 'This item has accepted halal evidence on file. Keep the receipt with your purchase record and check the certificate scope again at renewal.',
   },
   pending: {
-    title: 'Verification pending',
-    body: 'This product is not yet verified. Treat the ingredient as unconfirmed until the supplier provides a certificate or a programme-verified source record.',
+    title: 'Under review',
+    body: 'The evidence for this item is still being reviewed. Treat it as unconfirmed until the supplier provides accepted documents.',
   },
-  expired: {
-    title: 'Certificate lapsed',
-    body: 'The certificate covering this product has expired. Do not count it as a verified source, and pause purchases until a renewal is recorded.',
+  unverified: {
+    title: 'Not verified',
+    body: 'There is not enough halal evidence for this item. Treat it as unconfirmed, pause the purchase, and ask the supplier for a certificate that names the product.',
   },
 };
 
@@ -66,9 +62,9 @@ export const Scanner = () => {
       state.products.filter((product) =>
         [
           'prd-chicken-whole',
-          'prd-chilli-sauce',
-          'prd-frozen-prawn',
-          'prd-sandakan-pepper',
+          'prd-chicken-feet',
+          'prd-beef-mince',
+          'prd-cks-chicken-product',
         ].includes(product.id),
       ),
     [state.products],
@@ -103,7 +99,7 @@ export const Scanner = () => {
         eyebrow={t('Tool · Halal ingredient scanner')}
         title={t('Check the label before it reaches the pot.')}
         description={t(
-          'Scan or enter a product barcode to see what the programme record says about the product, its supplier and the certificate behind it.',
+          'Scan or enter an item barcode to see what the programme record says about that item, its supplier and the evidence behind it.',
         )}
         actions={<Badge tone="neutral">{t('Demo scan · no camera access')}</Badge>}
       />
@@ -196,7 +192,7 @@ export const Scanner = () => {
           <div className="flex items-start gap-2 rounded-xl border border-line bg-sand/40 p-3.5 text-[10px] leading-relaxed text-ink-3">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warn" />
             {t(
-              'Barcode checks can confirm the product identity, not the whole supply chain. A certified sauce can still be contaminated by a shared utensil.',
+              'Barcode checks can confirm the item identity, not the whole shop or supply chain. A verified item can still be contaminated by a shared utensil.',
             )}
           </div>
         </div>
@@ -208,7 +204,7 @@ export const Scanner = () => {
                 icon={<ShoppingBasket className="h-5 w-5" />}
                 title={t('Ready to check a product')}
                 description={t(
-                  'Scan or type a barcode to see the product’s halal status, its supplier and the certificate reference attached to it.',
+                  'Scan or type a barcode to see the item’s verification status, its supplier and the certificate reference attached to it.',
                 )}
               />
             </Card>
@@ -247,10 +243,9 @@ export const Scanner = () => {
                 <div
                   className={cn(
                     'flex items-start justify-between gap-3 px-5 py-4',
-                    result.halalStatus === 'certified' && 'bg-ok-soft',
-                    result.halalStatus === 'verified' && 'bg-forest-50',
+                    result.halalStatus === 'verified' && 'bg-ok-soft',
                     result.halalStatus === 'pending' && 'bg-warn-soft',
-                    result.halalStatus === 'expired' && 'bg-danger-soft',
+                    result.halalStatus === 'unverified' && 'bg-danger-soft',
                   )}
                 >
                   <div>
@@ -271,7 +266,7 @@ export const Scanner = () => {
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="rounded-xl border border-line bg-ivory p-3">
                       <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-ink-3">
-                        {t('Supplier')}
+                        {t('Goods supplier')}
                       </p>
                       <p className="mt-1 text-[12px] font-medium text-ink">
                         {supplier.name}
@@ -292,7 +287,7 @@ export const Scanner = () => {
                           ? t('Valid until {date}', {
                               date: formatDate(supplier.validUntil),
                             })
-                          : t('Pending verification')}
+                          : t('No supplier certificate')}
                       </p>
                     </div>
                   </div>
@@ -300,13 +295,13 @@ export const Scanner = () => {
                   <div
                     className={cn(
                       'rounded-xl border p-4',
-                      result.halalStatus === 'expired' || result.halalStatus === 'pending'
+                      result.halalStatus === 'pending' || result.halalStatus === 'unverified'
                         ? 'border-warn/25 bg-warn-soft/50'
                         : 'border-forest-200 bg-forest-50',
                     )}
                   >
                     <p className="flex items-center gap-2 text-[12px] font-semibold text-ink">
-                      {result.halalStatus === 'expired' || result.halalStatus === 'pending' ? (
+                      {result.halalStatus === 'pending' || result.halalStatus === 'unverified' ? (
                         <AlertTriangle className="h-4 w-4 text-warn" />
                       ) : (
                         <CheckCircle2 className="h-4 w-4 text-forest-700" />
@@ -398,7 +393,7 @@ export const Scanner = () => {
       <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-ink-3">
         <ScanBarcode className="h-3.5 w-3.5" />
         {t(
-          '{count} products in the demo directory · status shown exactly as recorded',
+          '{count} goods in the demo directory · status shown exactly as recorded',
           { count: state.products.length },
         )}
       </div>

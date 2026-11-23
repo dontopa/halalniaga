@@ -274,12 +274,7 @@ const personas = siteContent.personas;
 /* Navigation                                                                  */
 /* -------------------------------------------------------------------------- */
 
-const wetCategoryNames = [
-  'Poultry & meat',
-  'Seafood',
-  'Produce',
-  'Dairy & eggs',
-];
+const wetCategoryNames = ['Poultry & meat'];
 
 const wetSupplierCount = (
   suppliersContent as unknown as Array<{ categories: string[] }>
@@ -288,7 +283,7 @@ const wetSupplierCount = (
 ).length;
 
 const heroStats = siteContent.hero.stats.map((stat) =>
-  stat.label === 'Wet-ingredient sources'
+  stat.label === 'Poultry & meat sources'
     ? { ...stat, value: String(wetSupplierCount).padStart(2, '0') }
     : stat,
 );
@@ -622,7 +617,7 @@ export const Landing = () => {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHead
-              eyebrow="Wet market first"
+              eyebrow="Poultry & meat first"
               title={
                 <>
                   {t('The morning run,')}
@@ -631,7 +626,7 @@ export const Landing = () => {
                   <span className="italic text-forest-700">{t('traceable.')}</span>
                 </>
               }
-              lead="Fresh chicken, fish, vegetables, eggs and milk are bought often, stored carefully and hard to trace. HALALNiaga starts with the wet ingredients where trust is won or lost every day."
+              lead="Fresh chicken, beef and mutton are bought often, stored carefully and hard to trace. HALALNiaga starts with the two categories where halal risk is highest and trust is won or lost every day."
             />
             <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-forest-200 bg-forest-50 px-4 py-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-paper text-forest-700">
@@ -642,17 +637,17 @@ export const Landing = () => {
                 {String(wetSupplierCount).padStart(2, '0')}
               </p>
                 <p className="mt-0.5 text-[10px] text-ink-3">
-                  {t('wet-ingredient suppliers')}
+                  {t('poultry & meat suppliers')}
                 </p>
               </div>
             </div>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid max-w-3xl gap-3">
           {wetCategories.map((item, index) => (
             <Reveal key={item.category} delay={index * 70}>
-              <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-sand">
+              <div className="group relative aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-sand">
                 <img
                   src={item.image}
                   alt={t(item.alt)}
@@ -680,35 +675,6 @@ export const Landing = () => {
             </Reveal>
           ))}
         </div>
-
-        <Reveal>
-          <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-line bg-ivory p-4 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl">
-                <img
-                  src={images.dryGoods}
-                  alt={t('Dried goods at a Kota Kinabalu market')}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div>
-                <p className="text-[12px] font-semibold text-ink">
-                  {t('Dry goods and sauces are in the network too.')}
-                </p>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-ink-3">
-                  {t('But the pilot starts with the categories that spoil fastest and carry the most daily risk.')}
-                </p>
-              </div>
-            </div>
-            <Link
-              to="/app/suppliers?wet=1"
-              className={buttonClass('secondary', 'sm', 'shrink-0')}
-            >
-              {t('Browse wet ingredients')} <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </Reveal>
       </div>
     </section>
 
@@ -820,22 +786,23 @@ export const Landing = () => {
                   <div className="mt-5 rounded-xl border border-ivory/15 bg-ivory/[0.06] p-3">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-gold-300">
-                        {t('Nearby verified sources')}
+                        {t('Nearby verified goods')}
                       </span>
                       <span className="font-mono text-[9px] text-ivory/40">
-                        {t('3 matches')}
+                        {t('{count} suppliers', { count: suppliersContent.length })}
                       </span>
                     </div>
                     <div className="mt-2.5 space-y-2">
                       {suppliersContent.slice(0, 3).map((supplier) => {
-                        const status =
-                          supplier.status === 'certified'
-                            ? 'Certified'
-                            : supplier.status === 'verified'
-                              ? 'Verified'
-                              : supplier.status === 'pending'
-                                ? 'Pending'
-                                : 'Lapsed';
+                        const goods = (
+                          productsContent as unknown as Array<{
+                            supplierId: string;
+                            halalStatus: string;
+                          }>
+                        ).filter((product) => product.supplierId === supplier.id);
+                        const verified = goods.filter(
+                          (product) => product.halalStatus === 'verified',
+                        ).length;
                         return (
                           <div
                             key={supplier.id}
@@ -850,7 +817,10 @@ export const Landing = () => {
                               </p>
                             </div>
                             <span className="shrink-0 rounded-full border border-ivory/15 px-2 py-0.5 text-[8.5px] text-gold-300">
-                              {t(status)}
+                              {t('{verified}/{total} verified', {
+                                verified,
+                                total: goods.length,
+                              })}
                             </span>
                           </div>
                         );

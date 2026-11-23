@@ -92,7 +92,7 @@ export const getCompliance = (
     (p) => daysBetween(new Date(p.purchasedAt), today) <= 120,
   );
   const verifiedCount = recent.filter(
-    (p) => p.verifiedSource && p.amount > 0,
+    (p) => p.verifiedGoods && p.amount > 0,
   ).length;
   const verifiedPurchaseShare =
     recent.length === 0 ? 0 : Math.round((verifiedCount / recent.length) * 100);
@@ -159,8 +159,8 @@ export const getCompliance = (
   if (sourcingPct < VERIFIED_PURCHASE_SHARE)
     gaps.push(
       l(
-        `Record more purchases from certified or verified suppliers — ${sourcingPct}% of recent purchases are traceable (target ${VERIFIED_PURCHASE_SHARE}%).`,
-        `Rekod lebih banyak pembelian daripada pembekal diperakui atau disahkan. Baru ${sourcingPct}% pembelian terkini boleh dijejak; sasaran ${VERIFIED_PURCHASE_SHARE}%.`,
+        `Record more purchases of verified goods — ${sourcingPct}% of recent purchases are traceable (target ${VERIFIED_PURCHASE_SHARE}%).`,
+        `Rekod lebih banyak pembelian barangan yang disahkan. Baru ${sourcingPct}% pembelian terkini boleh dijejak; sasaran ${VERIFIED_PURCHASE_SHARE}%.`,
       ),
     );
   if (!assessment)
@@ -363,7 +363,7 @@ export const deriveAlerts = (
 
   const untraceable = state.purchases.filter(
     (p) =>
-      !p.verifiedSource &&
+      !p.verifiedGoods &&
       daysBetween(new Date(p.purchasedAt), today) <= 30,
   );
   if (untraceable.length > 0) {
@@ -372,12 +372,33 @@ export const deriveAlerts = (
       severity: 'warning',
       kind: 'supplier',
       title: l(
-        `${untraceable.length} purchase${untraceable.length === 1 ? '' : 's'} need a source record`,
-        `${untraceable.length} pembelian memerlukan rekod sumber`,
+        `${untraceable.length} purchase${untraceable.length === 1 ? '' : 's'} need a goods record`,
+        `${untraceable.length} pembelian memerlukan rekod barangan`,
       ),
       detail: l(
         'Add a receipt or supplier reference so these purchases count toward your sourcing score.',
         'Tambah resit atau rujukan pembekal supaya pembelian ini dikira dalam skor perolehan.',
+      ),
+      dueAt: null,
+      resolvedAt: null,
+    });
+  }
+
+  const unverifiedGoods = state.products.filter(
+    (product) => product.halalStatus === 'unverified',
+  );
+  if (unverifiedGoods.length > 0) {
+    alerts.push({
+      id: 'unverified-goods',
+      severity: 'info',
+      kind: 'product',
+      title: l(
+        `${unverifiedGoods.length} listed item${unverifiedGoods.length === 1 ? '' : 's'} have no halal evidence on file`,
+        `${unverifiedGoods.length} barangan tersenarai belum ada bukti halal`,
+      ),
+      detail: l(
+        'Check the item-level status before buying. A supplier certificate does not automatically cover every item the shop sells.',
+        'Semak status setiap barangan sebelum membeli. Sijil pembekal tidak semestinya merangkumi setiap barang yang dijual.',
       ),
       dueAt: null,
       resolvedAt: null,

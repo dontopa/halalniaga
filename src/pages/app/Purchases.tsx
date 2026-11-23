@@ -24,6 +24,7 @@ import {
   Select,
 } from '@/components/ui';
 import { PageHeader, Toast, useToast } from '@/components/app/shared';
+import { StatusBadge } from '@/components/badges';
 import { PurchaseModal } from '@/components/app/PurchaseModal';
 import { formatDate } from '@/domain/compliance';
 import { useApp } from '@/domain/store';
@@ -43,6 +44,8 @@ export const Purchases = () => {
     state.suppliers.find((supplier) => supplier.id === id)?.shortName ?? '—';
   const productName = (id: string) =>
     state.products.find((product) => product.id === id)?.name ?? '—';
+  const productStatus = (id: string) =>
+    state.products.find((product) => product.id === id)?.halalStatus ?? 'unverified';
 
   const purchases = useMemo(
     () =>
@@ -71,45 +74,46 @@ export const Purchases = () => {
     (sum, purchase) => sum + purchase.amount,
     0,
   );
-  const verifiedCount = state.purchases.filter((p) => p.verifiedSource).length;
+  const verifiedCount = state.purchases.filter((p) => p.verifiedGoods).length;
   const verifiedSpend = state.purchases
-    .filter((p) => p.verifiedSource)
+    .filter((p) => p.verifiedGoods)
     .reduce((sum, purchase) => sum + purchase.amount, 0);
   const withReceipt = state.purchases.filter((p) => p.receiptNo).length;
   const uniqueSuppliers = new Set(state.purchases.map((p) => p.supplierId)).size;
 
   const supplierTotals = useMemo(() => {
-    const map = new Map<string, { total: number; count: number; verified: boolean }>();
+    const map = new Map<
+      string,
+      { total: number; count: number; verifiedCount: number }
+    >();
     for (const purchase of state.purchases) {
-      const supplier = state.suppliers.find((item) => item.id === purchase.supplierId);
       const current = map.get(purchase.supplierId) ?? {
         total: 0,
         count: 0,
-        verified: Boolean(
-          supplier && (supplier.status === 'certified' || supplier.status === 'verified'),
-        ),
+        verifiedCount: 0,
       };
       map.set(purchase.supplierId, {
         total: current.total + purchase.amount,
         count: current.count + 1,
-        verified: current.verified,
+        verifiedCount:
+          current.verifiedCount + (purchase.verifiedGoods ? 1 : 0),
       });
     }
     return [...map.entries()]
       .map(([id, value]) => ({ id, ...value }))
       .sort((a, b) => b.total - a.total);
-  }, [state.purchases, state.suppliers]);
+  }, [state.purchases]);
 
   const exportCsv = () => {
     const header = [
       t('Date'),
-      t('Supplier'),
-      t('Product'),
+      t('Goods supplier'),
+      t('Goods'),
       t('Quantity'),
       t('Unit'),
       t('Receipt'),
       t('Evidence'),
-      t('Verified source'),
+      t('Goods status'),
       t('Amount (MYR)'),
     ];
     const rows = [...state.purchases]
@@ -126,7 +130,13 @@ export const Purchases = () => {
         t(purchase.unit),
         purchase.receiptNo,
         purchase.evidencePhoto ? t('Yes') : t('No'),
-        purchase.verifiedSource ? t('Yes') : t('No'),
+        t(
+          productStatus(purchase.productId) === 'verified'
+            ? 'Verified goods'
+            : productStatus(purchase.productId) === 'pending'
+              ? 'Under review'
+              : 'Not verified',
+        ),
         purchase.amount.toFixed(2),
       ]);
     const csv = [header, ...rows]
@@ -146,7 +156,7 @@ export const Purchases = () => {
     <>
       <PageHeader
         eyebrow={t('Module 03 · Purchase tracking')}
-        title={t('Every ingredient, with a source.')}
+        title={t('Every item, with a source.')}
         description={t(
           'A purchase record is only useful if it answers four questions: who supplied it, what it was, how much, and when. This log captures all four.',
         )}
@@ -171,7 +181,7 @@ export const Purchases = () => {
             icon: ReceiptText,
           },
           {
-            label: 'Verified-source spend',
+            label: 'Verified goods spend',
             value: `RM ${verifiedSpend.toFixed(0)}`,
             hint: t('{percent}% of total spend', {
               percent: Math.round((verifiedSpend / Math.max(totalSpend, 1)) * 100),
@@ -216,7 +226,7 @@ export const Purchases = () => {
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder={t('Search product, supplier or receipt…')}
+                placeholder={t('Search goods, supplier or receipt…')}
                 className="pl-10"
                 aria-label={t('Search purchases')}
               />
@@ -258,11 +268,11 @@ export const Purchases = () => {
             <table className="w-full min-w-[760px] text-left">
               <thead>
                 <tr className="border-b border-line-soft bg-sand/30 text-[9px] uppercase tracking-[0.13em] text-ink-3">
-                  <th className="px-5 py-3 font-medium">{t('Product')}</th>
-                  <th className="px-3 py-3 font-medium">{t('Supplier')}</th>
+                  <th className="px-5 py-3 font-medium">{t('Goods')}</th>
+                  <th className="px-3 py-3 font-medium">{t('Goods supplier')}</th>
                   <th className="px-3 py-3 font-medium">{t('Receipt')}</th>
                   <th className="px-3 py-3 font-medium">{t('Evidence')}</th>
-                  <th className="px-3 py-3 font-medium">{t('Source')}</th>
+                  <th className="px-3 py-3 font-medium">{t('Goods status')}</th>
                   <th className="px-3 py-3 text-right font-medium">{t('Amount')}</th>
                   <th className="px-5 py-3 text-right font-medium">{t('Date')}</th>
                 </tr>
@@ -307,15 +317,7 @@ export const Purchases = () => {
                       )}
                     </td>
                     <td className="px-3 py-3.5">
-                      {purchase.verifiedSource ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-ok/15 bg-ok-soft px-2 py-0.5 text-[9.5px] text-ok">
-                          <CheckCircle2 className="h-3 w-3" /> {t('Verified')}
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-warn/20 bg-warn-soft px-2 py-0.5 text-[9.5px] text-warn">
-                          <CircleDashed className="h-3 w-3" /> {t('Unverified')}
-                        </span>
-                      )}
+                      <StatusBadge status={productStatus(purchase.productId)} />
                     </td>
                     <td className="px-3 py-3.5 text-right font-mono text-[11px] text-ink">
                       RM {purchase.amount.toFixed(2)}
@@ -334,9 +336,9 @@ export const Purchases = () => {
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader
-            title={t('Source mix')}
+            title={t('Supplier mix')}
             description={t(
-              'Where your recorded spend goes, and whether the source is verified.',
+              'Where your recorded spend goes, and how much of it is for verified goods.',
             )}
           />
           <div className="p-5">
@@ -346,7 +348,7 @@ export const Purchases = () => {
                   <div className="mb-1 flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 text-[11.5px] text-ink-2">
                       {supplierName(supplier.id)}
-                      {supplier.verified ? (
+                      {supplier.verifiedCount === supplier.count ? (
                         <ShieldCheck className="h-3 w-3 text-forest-600" />
                       ) : (
                         <CircleDashed className="h-3 w-3 text-warn" />
@@ -358,7 +360,7 @@ export const Purchases = () => {
                   </div>
                   <Progress
                     value={(supplier.total / Math.max(supplierTotals[0]?.total ?? 1, 1)) * 100}
-                    tone={supplier.verified ? 'forest' : 'clay'}
+                    tone={supplier.verifiedCount === supplier.count ? 'forest' : 'clay'}
                     className="h-1.5"
                   />
                 </div>
@@ -382,12 +384,12 @@ export const Purchases = () => {
                 ok: withReceipt === state.purchases.length,
               },
               {
-                label: 'Supplier linked to each purchase',
+                label: 'Goods supplier linked to each purchase',
                 value: `${state.purchases.length}/${state.purchases.length}`,
                 ok: true,
               },
               {
-                label: 'Verified source for recent purchases',
+                label: 'Verified goods for recent purchases',
                 value: `${verifiedCount}/${state.purchases.length}`,
                 ok: verifiedCount / state.purchases.length >= 0.8,
               },

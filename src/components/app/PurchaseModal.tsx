@@ -18,7 +18,6 @@ import {
 import { Toast, useToast } from '@/components/app/shared';
 import { StatusBadge } from '@/components/badges';
 import { useApp } from '@/domain/store';
-import { formatDate } from '@/domain/compliance';
 import { useT } from '@/i18n';
 import { fileToCompressedDataUrl } from '@/lib/image';
 import { cn } from '@/lib/cn';
@@ -32,14 +31,7 @@ const AREAS: Area[] = [
   'Lahad Datu',
 ];
 
-const CATEGORIES: SupplierCategory[] = [
-  'Poultry & meat',
-  'Seafood',
-  'Produce',
-  'Dairy & eggs',
-  'Dry goods',
-  'Sauces & condiments',
-];
+const CATEGORIES: SupplierCategory[] = ['Poultry & meat'];
 
 export const PurchaseModal = ({
   open,
@@ -81,8 +73,8 @@ export const PurchaseModal = ({
   );
   const supplier = state.suppliers.find((item) => item.id === supplierId);
   const product = state.products.find((item) => item.id === productId);
-  const verified =
-    supplier?.status === 'certified' || supplier?.status === 'verified';
+  const verified = product?.halalStatus === 'verified';
+  const productStatus = product?.halalStatus ?? 'unverified';
 
   const quantityValue = Number(quantity);
   const manualPriceValue = Number(manualPrice);
@@ -167,7 +159,7 @@ export const PurchaseModal = ({
         halalStampSeen,
       });
       show(
-        t('New supplier recorded — waiting for programme review.'),
+        t('New goods supplier recorded — waiting for programme review.'),
         'info',
       );
     } else {
@@ -181,12 +173,12 @@ export const PurchaseModal = ({
       });
       show(
         verified
-          ? t('{product} recorded from {supplier}. Source verified.', {
+          ? t('{product} recorded from {supplier}. Goods verified.', {
               product: product?.name ?? t('Purchase'),
               supplier: supplier?.shortName ?? '',
             })
           : t(
-              '{product} recorded — this supplier is not verified, so it will not earn sourcing credit.',
+              '{product} recorded — these goods are not verified, so the purchase will not earn sourcing credit.',
               { product: product?.name ?? t('Purchase') },
             ),
         verified ? 'success' : 'warning',
@@ -213,7 +205,7 @@ export const PurchaseModal = ({
             <Button type="submit" form="purchase-form" disabled={!ready}>
               <PackageCheck className="h-4 w-4" />
               {mode === 'manual'
-                ? t('Save supplier and purchase')
+                ? t('Save goods supplier and purchase')
                 : t('Save purchase')}
             </Button>
           </>
@@ -224,7 +216,7 @@ export const PurchaseModal = ({
             {(
               [
                 { value: 'directory', label: 'From the directory', icon: Store },
-                { value: 'manual', label: 'Key in a new supplier', icon: ImagePlus },
+                { value: 'manual', label: 'Key in a new goods supplier', icon: ImagePlus },
               ] as const
             ).map((option) => (
               <button
@@ -246,7 +238,7 @@ export const PurchaseModal = ({
 
           {mode === 'directory' ? (
             <>
-              <Field label={t('Supplier')} htmlFor="purchase-supplier">
+              <Field label={t('Goods supplier')} htmlFor="purchase-supplier">
                 <Select
                   id="purchase-supplier"
                   value={supplierId}
@@ -254,7 +246,7 @@ export const PurchaseModal = ({
                 >
                   {state.suppliers.map((item) => (
                     <option key={item.id} value={item.id}>
-                      {item.name} · {item.status === 'certified' ? t('Certified') : item.status === 'verified' ? t('Verified') : item.status === 'pending' ? t('Pending') : t('Lapsed')}
+                      {item.name}
                     </option>
                   ))}
                 </Select>
@@ -276,21 +268,18 @@ export const PurchaseModal = ({
                   )}
                   <div className="min-w-0 text-[11.5px] leading-relaxed text-ink-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <StatusBadge status={supplier.status} />
-                      {supplier.certificateNo && (
-                        <span className="font-mono text-[9.5px] text-ink-3">
-                          {supplier.certificateNo}
-                        </span>
-                      )}
+                      <StatusBadge status={productStatus} />
+                      <span className="text-[10px] text-ink-3">
+                        {t('Status applies to the selected goods only.')}
+                      </span>
                     </div>
                     <p className="mt-1.5">
                       {verified
                         ? t(
-                            'Certificate valid until {date}. This purchase will count toward verified sourcing.',
-                            { date: formatDate(supplier.validUntil) },
+                            'These goods have accepted halal evidence on file. This purchase will count toward verified sourcing.',
                           )
                         : t(
-                            'This supplier is not currently verified. The purchase will be logged, but it will not count toward your sourcing score.',
+                            'These goods are not verified. The purchase will be logged, but it will not count toward your sourcing score.',
                           )}
                     </p>
                   </div>
@@ -298,14 +287,14 @@ export const PurchaseModal = ({
               )}
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={t('Product')} htmlFor="purchase-product">
+                <Field label={t('Goods')} htmlFor="purchase-product">
                   <Select
                     id="purchase-product"
                     value={productId}
                     onChange={(event) => setProductId(event.target.value)}
                   >
                     {products.length === 0 && (
-                      <option value="">{t('No products listed')}</option>
+                      <option value="">{t('No goods listed')}</option>
                     )}
                     {products.map((item) => (
                       <option key={item.id} value={item.id}>
@@ -344,7 +333,7 @@ export const PurchaseModal = ({
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={t('Supplier name')} htmlFor="manual-supplier">
+                <Field label={t('Goods supplier name')} htmlFor="manual-supplier">
                   <Input
                     id="manual-supplier"
                     value={manualSupplierName}
@@ -380,7 +369,7 @@ export const PurchaseModal = ({
               </Field>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={t('Product name')} htmlFor="manual-product">
+                <Field label={t('Goods name')} htmlFor="manual-product">
                   <Input
                     id="manual-product"
                     value={manualProductName}
@@ -511,7 +500,7 @@ export const PurchaseModal = ({
               </span>
               <span className="block text-ink-3">
                 {t(
-                  'Tick this if the packaging carries a halal stamp. The programme still reviews the supplier before it counts as verified.',
+                  'Tick this if the packaging carries a halal stamp. The programme still reviews the goods before they count as verified.',
                 )}
               </span>
             </span>
@@ -525,17 +514,17 @@ export const PurchaseModal = ({
               </span>
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] text-ink-3">
-              <span>{t('Source record')}</span>
+              <span>{t('Goods status')}</span>
               <span
                 className={
                   mode === 'manual' || !verified ? 'text-warn' : 'text-forest-700'
                 }
               >
                 {mode === 'manual'
-                  ? t('New supplier · pending review')
+                  ? t('New goods · pending review')
                   : verified
-                    ? t('Verified supplier')
-                    : t('Unverified supplier')}
+                    ? t('Verified goods')
+                    : t('Not verified')}
               </span>
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] text-ink-3">

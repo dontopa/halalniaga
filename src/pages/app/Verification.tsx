@@ -219,7 +219,7 @@ export const Verification = () => {
                   {[
                     'Programme tier and the date it was last checked',
                     'Training modules passed and quiz scores',
-                    'Recent verified supplier records',
+                    'Recent verified goods records',
                     'Latest self-assessment band',
                     'Inspection date, findings and corrective actions',
                     'A plain-language disclaimer about certification',

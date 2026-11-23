@@ -32,10 +32,13 @@ const dictionary: Record<string, string> = {
   'Open alerts': 'Amaran aktif',
   'Certificates, assessments and inspections that need action.':
     'Sijil, penilaian dan pemeriksaan yang memerlukan tindakan.',
+  'Certificates, goods, assessments and inspections that need action.':
+    'Sijil, barangan, penilaian dan pemeriksaan yang memerlukan tindakan.',
   'Nothing needs action right now.': 'Tiada tindakan diperlukan buat masa ini.',
   'Wet-market focus': 'Fokus pasar basah',
-  '5 nearby suppliers for poultry, meat, seafood, produce, dairy and eggs.':
-    '5 pembekal berdekatan untuk ayam, daging, makanan laut, hasil segar, tenusu dan telur.',
+  'Poultry & meat focus': 'Fokus ayam & daging',
+  '3 nearby goods suppliers for fresh chicken, beef and mutton.':
+    '3 pembekal barangan berdekatan untuk ayam, daging lembu dan kambing segar.',
   'Browse wet ingredients': 'Layari bahan basah',
   'Compliance breakdown': 'Pecahan pematuhan',
   'Four weighted controls feed the score. Monitoring only counts while an inspection is current.':
@@ -57,20 +60,25 @@ const dictionary: Record<string, string> = {
   'Inspected {date}': 'Diperiksa {date}',
   'No inspection yet': 'Belum ada pemeriksaan',
   'Sourcing activity': 'Aktiviti perolehan',
-  'Recorded spend and the share backed by a verified source, last six months.':
-    'Perbelanjaan direkodkan dan bahagian yang disokong oleh sumber disahkan bagi enam bulan terakhir.',
+  'Recorded spend and the share backed by verified goods, last six months.':
+    'Perbelanjaan direkodkan dan bahagian yang disokong oleh barangan disahkan bagi enam bulan terakhir.',
   'RM {amount} total': 'Jumlah RM {amount}',
-  'Verified source': 'Sumber disahkan',
+  'Verified goods': 'Barangan disahkan',
   'All spend': 'Semua perbelanjaan',
   'Recent purchases': 'Pembelian terkini',
   'The newest records from your stall.':
     'Rekod terbaharu daripada gerai anda.',
   'Open purchase log': 'Buka log pembelian',
   Product: 'Produk',
+  Goods: 'Barangan',
+  'Goods supplier': 'Pembekal barangan',
   Supplier: 'Pembekal',
+  'Goods status': 'Status barangan',
   Source: 'Sumber',
   Amount: 'Jumlah',
   Date: 'Tarikh',
+  'Under review': 'Dalam semakan',
+  'Not verified': 'Belum disahkan',
   Unverified: 'Belum disahkan',
   'Stall verification': 'Pengesahan gerai',
   Live: 'Aktif',
@@ -104,8 +112,8 @@ const dictionary: Record<string, string> = {
     'Dapatkan sekurang-kurangnya 80% dalam setiap kuiz modul',
   'Training record attached to the vendor profile':
     'Rekod latihan dilampirkan pada profil peniaga',
-  'At least 80% of recent purchases from verified suppliers':
-    'Sekurang-kurangnya 80% pembelian terkini daripada pembekal yang disahkan',
+  'At least 80% of recent purchases are verified goods':
+    'Sekurang-kurangnya 80% pembelian terkini ialah barangan yang disahkan',
   'Self-assessment score of 80% or higher':
     'Skor penilaian kendiri 80% atau lebih tinggi',
   'Assessment completed within the last 90 days':
@@ -152,7 +160,9 @@ const dictionary: Record<string, string> = {
   'Follow-up required': 'Perlu tindakan susulan',
   'No findings recorded.': 'Tiada penemuan direkodkan.',
   'No inspections recorded yet.': 'Belum ada pemeriksaan direkodkan.',
-  'Certificate watchlist': 'Senarai pantau sijil',
+  'Supplier certificate watchlist': 'Senarai pantau sijil pembekal',
+  'Supplier certificates are supporting reference only. A renewal check is still needed before the date shown, but the item status is what counts at purchase.':
+    'Sijil pembekal hanyalah rujukan sokongan. Semakan pembaharuan masih perlu dibuat sebelum tarikh yang dipaparkan, tetapi status barangan yang dikira semasa pembelian.',
   'Certificate status is checked continuously, not only at purchase.':
     'Status sijil diperiksa secara berterusan, bukan hanya semasa pembelian.',
   '{count} due': '{count} perlu',
@@ -190,8 +200,8 @@ const dictionary: Record<string, string> = {
     'Suhu penyimpanan sejuk dan pelabelan',
   'Training records for everyone handling food':
     'Rekod latihan untuk semua yang mengendalikan makanan',
-  'Supplier certificates matched to products':
-    'Sijil pembekal dipadankan dengan produk',
+  'Supplier certificates matched to goods':
+    'Sijil pembekal dipadankan dengan barangan',
   'Recorded visits are stored in the demo workspace only. A real inspection would require an officer sign-off and supporting evidence.':
     'Lawatan yang direkodkan disimpan dalam ruang kerja demo sahaja. Pemeriksaan sebenar memerlukan pengesahan pegawai dan bukti sokongan.',
 };

@@ -6,6 +6,7 @@ import { useT } from '@/i18n';
 import { cn } from '@/lib/cn';
 import vendorProfile from '@/content/vendor.json';
 import suppliersContent from '@/content/suppliers.json';
+import productsContent from '@/content/products.json';
 
 const score = 68;
 const radius = 34;
@@ -21,14 +22,15 @@ const metrics = [
 export const HeroMockup = ({ className }: { className?: string }) => {
   const t = useT();
   const primarySupplier = suppliersContent[0];
-  const supplierStatus =
-    primarySupplier?.status === 'certified'
-      ? 'Certified'
-      : primarySupplier?.status === 'verified'
-        ? 'Verified'
-        : primarySupplier?.status === 'pending'
-          ? 'Pending'
-          : 'Lapsed';
+  const primaryGoods = (
+    productsContent as unknown as Array<{
+      supplierId: string;
+      halalStatus: string;
+    }>
+  ).filter((product) => product.supplierId === primarySupplier?.id);
+  const primaryVerified = primaryGoods.filter(
+    (product) => product.halalStatus === 'verified',
+  ).length;
   const vendorInitials = vendorProfile.owner
     .split(' ')
     .map((word) => word[0])
@@ -162,7 +164,7 @@ export const HeroMockup = ({ className }: { className?: string }) => {
                       })}
                     </p>
                     <p className="mt-1 text-[10.5px] leading-relaxed text-ink-2">
-                      {primarySupplier?.name ?? t('Verified supplier')} ·{' '}
+                      {primarySupplier?.name ?? t('Goods supplier')} ·{' '}
                       {t('Request renewal before purchases resume.')}
                     </p>
                   </div>
@@ -173,14 +175,17 @@ export const HeroMockup = ({ className }: { className?: string }) => {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[11.5px] font-semibold text-ink">
-                      {primarySupplier?.name ?? t('Verified supplier')}
+                      {primarySupplier?.name ?? t('Goods supplier')}
                     </p>
                     <p className="mt-0.5 flex items-center gap-1 text-[10px] text-ink-3">
                       <MapPin className="h-3 w-3" /> {primarySupplier?.distanceKm ?? 0} km · {primarySupplier?.area ?? 'Kota Kinabalu'}
                     </p>
                   </div>
-                  <Badge tone={primarySupplier?.status === 'certified' ? 'success' : 'forest'} dot>
-                    {t(supplierStatus)}
+                  <Badge tone={primaryVerified === primaryGoods.length ? 'success' : 'warning'} dot>
+                    {t('{verified}/{total} verified', {
+                      verified: primaryVerified,
+                      total: primaryGoods.length,
+                    })}
                   </Badge>
                 </div>
                 <div className="mt-2.5 flex items-center justify-between border-t border-line-soft pt-2.5">
@@ -192,7 +197,7 @@ export const HeroMockup = ({ className }: { className?: string }) => {
                     })}
                   </span>
                   <span className="font-mono text-[9px] text-forest-700">
-                    {t(primarySupplier?.tags?.[0] ?? 'Verified source')}
+                    {t(primarySupplier?.tags?.[0] ?? 'Verified goods')}
                   </span>
                 </div>
               </div>
