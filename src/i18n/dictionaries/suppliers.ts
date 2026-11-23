@@ -49,7 +49,7 @@ const dictionary: Record<string, string> = {
   'Supplier certificate watchlist': 'Senarai pantau sijil pembekal',
   'Supplier certificates are supporting reference only. A renewal check is still needed before the date shown, but the item status is what counts at purchase.':
     'Sijil pembekal hanyalah rujukan sokongan. Semakan pembaharuan masih perlu dibuat sebelum tarikh yang dipaparkan, tetapi status barangan yang dikira semasa pembelian.',
-  'Goods verification status': 'Status pengesahan barangan',
+  'Goods verification status': 'Pengesahan Status Barangan',
   'Status applies to the listed goods only, not the whole shop.':
     'Status ini terpakai kepada barangan yang disenaraikan sahaja, bukan keseluruhan kedai.',
   Goods: 'Barangan',
