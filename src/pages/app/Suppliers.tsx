@@ -246,6 +246,7 @@ export const Suppliers = () => {
           products={state.products}
           selectedId={mapSelectedId}
           onSelect={(supplier) => setMapSelectedId(supplier.id)}
+          onClear={() => setMapSelectedId(undefined)}
           onDetails={(supplier) => setSelected(supplier)}
         />
       </div>
@@ -269,7 +270,7 @@ export const Suppliers = () => {
                 <div className="flex items-start gap-3">
                   <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-line">
                     <img
-                      src={supplier.image ?? supplierImage(supplier.categories)}
+                      src={supplier.image || supplierImage(supplier.categories)}
                       alt=""
                       loading="lazy"
                       className="h-full w-full object-cover"
@@ -335,13 +336,20 @@ export const Suppliers = () => {
                     <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-ink-3">
                       {t('Listed goods')}
                     </p>
-                    <p className="text-[9.5px] text-ink-3">
-                      {t('{verified} of {total} verified', {
-                        verified: counts.verified,
-                        total: counts.total,
-                      })}
-                    </p>
+                    {goods.length > 0 && (
+                      <p className="text-[9.5px] text-ink-3">
+                        {t('{verified} of {total} verified', {
+                          verified: counts.verified,
+                          total: counts.total,
+                        })}
+                      </p>
+                    )}
                   </div>
+                  {goods.length === 0 && (
+                    <p className="px-3 py-2 text-[11px] text-ink-3">
+                      {t('No goods listed yet. Halal status not recorded.')}
+                    </p>
+                  )}
                   <ul className="divide-y divide-line-soft">
                     {goods.slice(0, 3).map((product) => (
                       <li
@@ -374,11 +382,15 @@ export const Suppliers = () => {
 
                 <div className="mt-4 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-[10.5px] text-ink-3">
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="h-3 w-3 fill-gold-400 text-gold-400" />
-                      {supplier.rating.toFixed(1)}
-                    </span>
-                    <span>·</span>
+                    {supplier.reviewCount > 0 && (
+                      <>
+                        <span className="inline-flex items-center gap-1">
+                          <Star className="h-3 w-3 fill-gold-400 text-gold-400" />
+                          {supplier.rating.toFixed(1)}
+                        </span>
+                        <span>·</span>
+                      </>
+                    )}
                     <span className="inline-flex items-center gap-1">
                       <Package className="h-3 w-3" />{' '}
                       {t('{count} goods', { count: counts.total })}
@@ -530,11 +542,13 @@ export const Suppliers = () => {
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="neutral">{t('Goods supplier')}</Badge>
-              <Badge tone="neutral">
-                <Star className="h-3 w-3 fill-gold-400 text-gold-400" />
-                {selected.rating.toFixed(1)} ·{' '}
-                {t('{count} reviews', { count: selected.reviewCount })}
-              </Badge>
+              {selected.reviewCount > 0 && (
+                <Badge tone="neutral">
+                  <Star className="h-3 w-3 fill-gold-400 text-gold-400" />
+                  {selected.rating.toFixed(1)} ·{' '}
+                  {t('{count} reviews', { count: selected.reviewCount })}
+                </Badge>
+              )}
               <Badge tone="neutral">
                 {selected.categories.map((item) => t(item)).join(' · ')}
               </Badge>
@@ -593,6 +607,13 @@ export const Suppliers = () => {
                     </tr>
                   </thead>
                   <tbody>
+                    {selectedGoods.length === 0 && (
+                      <tr>
+                        <td colSpan={4} className="px-3 py-3 text-[11px] text-ink-3">
+                          {t('No goods listed yet. Halal status not recorded.')}
+                        </td>
+                      </tr>
+                    )}
                     {selectedGoods.map((product) => (
                       <tr key={product.id} className="border-t border-line-soft bg-paper">
                         <td className="px-3 py-2 text-[11.5px] text-ink">{t(product.name)}</td>

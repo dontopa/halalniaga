@@ -21,15 +21,8 @@ import { useApp } from '@/domain/store';
 import { useT } from '@/i18n';
 import { fileToCompressedDataUrl } from '@/lib/image';
 import { cn } from '@/lib/cn';
+import { AREAS } from '@/domain/places';
 import type { Area, SupplierCategory } from '@/domain/types';
-
-const AREAS: Area[] = [
-  'Kota Kinabalu',
-  'Sandakan',
-  'Tawau',
-  'Keningau',
-  'Lahad Datu',
-];
 
 const CATEGORIES: SupplierCategory[] = ['Poultry & meat'];
 
@@ -103,7 +96,11 @@ export const PurchaseModal = ({
   useEffect(() => {
     if (!open) return;
     const nextSupplier = defaultSupplierId ?? state.suppliers[0]?.id ?? '';
-    setMode('directory');
+    const shop = state.suppliers.find((item) => item.id === defaultSupplierId);
+    const hasGoods = state.products.some((p) => p.supplierId === nextSupplier);
+    // A listed shop without goods yet: the vendor types in what was bought.
+    const prefill = shop && !hasGoods ? shop : undefined;
+    setMode(prefill ? 'manual' : 'directory');
     setSupplierId(nextSupplier);
     setProductId(
       state.products.find((p) => p.supplierId === nextSupplier)?.id ?? '',
@@ -112,9 +109,9 @@ export const PurchaseModal = ({
     setReceiptNo('');
     setHalalStampSeen(false);
     setEvidencePhoto(undefined);
-    setManualSupplierName('');
-    setManualArea('Kota Kinabalu');
-    setManualAddress('');
+    setManualSupplierName(prefill?.name ?? '');
+    setManualArea(prefill?.area ?? 'Kota Kinabalu');
+    setManualAddress(prefill?.address ?? '');
     setManualProductName('');
     setManualCategory('Poultry & meat');
     setManualUnit('kg');

@@ -21,7 +21,8 @@
     ],
     "accent": "#0f6b52",
     "lat": 5.9924,
-    "lng": 116.1245
+    "lng": 116.1245,
+    "image": "/images/shops/sri-tanjung.webp"
   },
   {
     "id": "sup-borneo-meats",
@@ -45,7 +46,8 @@
     ],
     "accent": "#7a3b2e",
     "lat": 5.9638,
-    "lng": 116.109
+    "lng": 116.109,
+    "image": "/images/shops/borneo-meats.webp"
   },
   {
     "id": "sup-cks",
@@ -70,6 +72,236 @@
     "accent": "#2b5d7a",
     "lat": 5.9881,
     "lng": 116.0768,
-    "premisesNote": "Example display — not an endorsement of CKS premises."
+    "premisesNote": "Example display — not an endorsement of CKS premises.",
+    "image": "/images/shops/cks.webp"
+  },
+  {
+    "id": "sup-papanuk-farm-hq",
+    "name": "Papanuk Farm HQ",
+    "shortName": "Papanuk Farm HQ",
+    "address": "Jalan Tuaran, Bandar Sierra, Kota Kinabalu",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/papanuk-hq.webp",
+    "lat": 6.067587687150867,
+    "lng": 116.18307849290014,
+    "area": "Kota Kinabalu",
+    "distanceKm": 20.1
+  },
+  {
+    "id": "sup-papanuk-farm",
+    "name": "Papanuk Farm",
+    "shortName": "Papanuk Farm",
+    "address": "Menggatal, Kota Kinabalu",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/papanuk-farm.webp",
+    "lat": 6.008801358186091,
+    "lng": 116.14586681438907,
+    "area": "Kota Kinabalu",
+    "distanceKm": 12.9
+  },
+  {
+    "id": "sup-papanuk-sdn-bhd",
+    "name": "Papanuk Sdn Bhd",
+    "shortName": "Papanuk Sdn Bhd",
+    "address": "Kg. Tombovo, Kinarut",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/papanuk-sdn-bhd.webp",
+    "lat": 5.8448016535169875,
+    "lng": 116.04829603026441,
+    "area": "Kinarut",
+    "distanceKm": 11.6
+  },
+  {
+    "id": "sup-papanuk-pusat-sembelihan",
+    "name": "Papanuk (Pusat Sembelihan)",
+    "shortName": "Papanuk (Pusat Sembelihan)",
+    "address": "Kg. Tombovo, Kinarut",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/papanuk-sembelihan.webp",
+    "lat": 5.844513926687888,
+    "lng": 116.0462714778905,
+    "area": "Kinarut",
+    "distanceKm": 11.7
+  },
+  {
+    "id": "sup-ayam-sinar-kk",
+    "name": "Ayam Sinar KK",
+    "shortName": "Ayam Sinar KK",
+    "address": "Lok Kawi Heights, Kinarut",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/ayam-sinar.webp",
+    "lat": 5.835137760808044,
+    "lng": 116.04928617789125,
+    "area": "Kinarut",
+    "distanceKm": 12.7
+  },
+  {
+    "id": "sup-sds-fresh-mart-tuaran",
+    "name": "SDS Fresh Mart Tuaran",
+    "shortName": "SDS Fresh Mart Tuaran",
+    "address": "Kampung Raun, Tuaran",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/sds-tuaran.webp",
+    "lat": 6.201820105500708,
+    "lng": 116.24262834745437,
+    "area": "Tuaran",
+    "distanceKm": 35.5
+  },
+  {
+    "id": "sup-sds-benoni",
+    "name": "SDS Benoni",
+    "shortName": "SDS Benoni",
+    "address": "Benoni, Papar",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/sds-benoni.webp",
+    "lat": 5.737342412692272,
+    "lng": 115.94991017621915,
+    "area": "Papar",
+    "distanceKm": 25.9
+  },
+  {
+    "id": "sup-sds-beaufort",
+    "name": "SDS Beaufort",
+    "shortName": "SDS Beaufort",
+    "address": "Kampung Muhibbah, Beaufort",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/sds-beaufort.webp",
+    "lat": 5.386082130675659,
+    "lng": 115.75211291222301,
+    "area": "Beaufort",
+    "distanceKm": 70.6
+  },
+  {
+    "id": "sup-sds-membakut",
+    "name": "SDS Membakut",
+    "shortName": "SDS Membakut",
+    "address": "Membakut",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/sds-membakut.webp",
+    "lat": 5.527008691415529,
+    "lng": 115.80343648423072,
+    "area": "Membakut",
+    "distanceKm": 54.1
+  },
+  {
+    "id": "sup-sds-sinsuran",
+    "name": "SDS Sinsuran",
+    "shortName": "SDS Sinsuran",
+    "address": "Sinsuran, Kota Kinabalu",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/sds-sinsuran.webp",
+    "area": "Kota Kinabalu",
+    "distanceKm": 4.6
+  },
+  {
+    "id": "sup-eng-peng-cold-storage",
+    "name": "Eng Peng Cold Storage",
+    "shortName": "Eng Peng Cold Storage",
+    "address": "Telipok, Tuaran",
+    "categories": [
+      "Poultry & meat"
+    ],
+    "certificateNo": null,
+    "issuedDaysAgo": null,
+    "validInDays": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "tags": [],
+    "accent": "#0f6b52",
+    "image": "/images/shops/eng-peng.webp",
+    "lat": 6.096925688193556,
+    "lng": 116.19046053370408,
+    "area": "Tuaran",
+    "distanceKm": 22.9
   }
 ]

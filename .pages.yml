@@ -283,10 +283,26 @@ content:
         options:
           values:
             - Kota Kinabalu
-            - Sandakan
-            - Tawau
+            - Penampang
+            - Putatan
+            - Kinarut
+            - Papar
+            - Membakut
+            - Beaufort
+            - Sipitang
+            - Tenom
             - Keningau
+            - Tambunan
+            - Tuaran
+            - Kota Belud
+            - Kudat
+            - Ranau
+            - Beluran
+            - Sandakan
             - Lahad Datu
+            - Kunak
+            - Semporna
+            - Tawau
       - name: address
         label: Address
         type: text

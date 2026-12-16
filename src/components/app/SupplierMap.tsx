@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { ExternalLink, MapPin } from 'lucide-react';
+import { ArrowLeft, ExternalLink, MapPin } from 'lucide-react';
 import { Badge, Card } from '@/components/ui';
 import { summariseGoods, summariseGoodsStatus } from '@/domain/goods';
 import { useT } from '@/i18n';
+import { supplierImage } from '@/lib/images';
 import type { HalalStatus, Product, Supplier } from '@/domain/types';
 
 const PIN_COLOUR: Record<HalalStatus, string> = {
@@ -12,6 +13,8 @@ const PIN_COLOUR: Record<HalalStatus, string> = {
   pending: '#c99a4b',
   unverified: '#b4553f',
 };
+
+const NO_GOODS_COLOUR = '#7d8a83';
 
 const googleMapsUrl = (supplier: Supplier) =>
   `https://www.google.com/maps/search/?api=1&query=${supplier.lat},${supplier.lng}`;
@@ -32,12 +35,14 @@ export const SupplierMap = ({
   products,
   selectedId,
   onSelect,
+  onClear,
   onDetails,
 }: {
   suppliers: Supplier[];
   products: Product[];
   selectedId?: string;
   onSelect: (supplier: Supplier) => void;
+  onClear: () => void;
   onDetails?: (supplier: Supplier) => void;
 }) => {
   const t = useT();
@@ -98,14 +103,15 @@ export const SupplierMap = ({
 
       const icon = L.divIcon({
         className: 'halalniaga-pin',
-        html: `<span style="display:block;width:16px;height:16px;border-radius:9999px;background:${PIN_COLOUR[summariseGoodsStatus(goods)]};border:2px solid #fdfbf5;box-shadow:0 2px 8px rgba(11,79,60,0.4)"></span>`,
-        iconSize: [16, 16],
-        iconAnchor: [8, 8],
-        popupAnchor: [0, -8],
+        html: `<img src="${escapeHtml(supplier.image || supplierImage(supplier.categories))}" alt="" style="display:block;box-sizing:border-box;width:32px;height:32px;border-radius:9999px;object-fit:cover;background:#fdfbf5;border:3px solid ${goods.length ? PIN_COLOUR[summariseGoodsStatus(goods)] : NO_GOODS_COLOUR};box-shadow:0 0 0 1.5px #fdfbf5,0 2px 8px rgba(11,79,60,0.45)">`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+        popupAnchor: [0, -16],
       });
 
       const marker = L.marker([lat, lng], {
         icon,
+        riseOnHover: true,
         title: supplier.name,
         alt: `${supplier.name} — ${supplier.area}`,
       }).addTo(map);
@@ -117,6 +123,8 @@ export const SupplierMap = ({
           <p style="margin:4px 0 0;font-size:10px;color:#8a7a5c">${supplier.distanceKm.toFixed(1)} km</p>
           <a href="${googleMapsUrl(supplier)}" target="_blank" rel="noreferrer" style="display:inline-block;margin-top:8px;font-size:10.5px;font-weight:600;color:#0b4f3c">${escapeHtml(tRef.current('Open in Google Maps'))} →</a>
         </div>`,
+        // Selecting already centres the pin; auto-pan would fight with it.
+        { autoPan: false },
       );
 
       marker.on('click', () => onSelectRef.current(supplier));
@@ -135,7 +143,8 @@ export const SupplierMap = ({
     const marker = markersRef.current.get(selectedId);
     if (!marker || !mapRef.current) return;
     const position = marker.getLatLng();
-    mapRef.current.setView(position, Math.max(mapRef.current.getZoom(), 12), {
+    // Close enough to tell neighbouring shops apart.
+    mapRef.current.setView(position, Math.max(mapRef.current.getZoom(), 15), {
       animate: true,
     });
     marker.openPopup();
@@ -172,8 +181,23 @@ export const SupplierMap = ({
         <div className="border-t border-line-soft bg-paper p-4 lg:border-l lg:border-t-0">
           {selected && selectedHasPoint ? (
             <div className="flex h-full flex-col">
-              <div className="flex items-start justify-between gap-2">
-                <div>
+              <button
+                type="button"
+                onClick={() => {
+                  mapRef.current?.closePopup();
+                  onClear();
+                }}
+                className="mb-3 inline-flex cursor-pointer items-center gap-1 self-start text-[10.5px] font-medium text-forest-700 hover:underline"
+              >
+                <ArrowLeft className="h-3 w-3" /> {t('All shops')}
+              </button>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                <img
+                  src={selected.image || supplierImage(selected.categories)}
+                  alt=""
+                  className="h-9 w-9 shrink-0 rounded-lg border border-line object-cover"
+                />
+                <div className="min-w-0 flex-1">
                   <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-3">
                     {selected.area}
                   </p>
@@ -181,12 +205,14 @@ export const SupplierMap = ({
                     {selected.name}
                   </h3>
                 </div>
-                <div className="text-right">
+                <div className="w-full">
                   <p className="text-[10.5px] font-medium text-forest-700">
-                    {t('{verified}/{total} verified', {
-                      verified: selectedCounts?.verified ?? 0,
-                      total: selectedCounts?.total ?? 0,
-                    })}
+                    {selectedCounts?.total
+                      ? t('{verified}/{total} verified', {
+                          verified: selectedCounts.verified,
+                          total: selectedCounts.total,
+                        })
+                      : t('No goods listed')}
                   </p>
                   {(selectedCounts?.unverified ?? 0) > 0 && (
                     <p className="text-[9.5px] text-danger">
@@ -228,11 +254,35 @@ export const SupplierMap = ({
               </div>
             </div>
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-              <MapPin className="h-5 w-5 text-forest-600" />
+            <div>
               <p className="text-[11px] leading-relaxed text-ink-3">
                 {t('Select a pin to see the shop and open directions.')}
               </p>
+              <ul className="-mx-1 mt-2 max-h-[220px] overflow-y-auto sm:max-h-[260px]">
+                {located.map((supplier) => (
+                  <li key={supplier.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelect(supplier)}
+                      className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-1 py-1.5 text-left transition-colors hover:bg-sand/60"
+                    >
+                      <img
+                        src={supplier.image || supplierImage(supplier.categories)}
+                        alt=""
+                        className="h-7 w-7 shrink-0 rounded-md object-cover"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[11.5px] font-medium text-ink">
+                          {supplier.name}
+                        </span>
+                        <span className="block text-[9.5px] text-ink-3">
+                          {supplier.area} · {supplier.distanceKm} km
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </div>

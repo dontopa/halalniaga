@@ -34,9 +34,21 @@ const loadState = (): AppState => {
     const parsed = JSON.parse(raw) as Partial<AppState>;
     const base = createInitialState();
     // Merge so a state saved by an older build still boots with new seed data.
+    // Directory shops and goods always come from the current build, otherwise a
+    // returning visitor never sees newly added ones. Own entries are kept.
     return {
       ...base,
       ...parsed,
+      suppliers: [
+        ...(parsed.suppliers ?? []).filter((supplier) => supplier.manual),
+        ...base.suppliers,
+      ],
+      products: [
+        ...(parsed.products ?? []).filter((product) =>
+          product.id.startsWith('prd-manual-'),
+        ),
+        ...base.products,
+      ],
       vendor: { ...base.vendor, ...parsed.vendor },
     };
   } catch {
@@ -201,7 +213,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
         const existingSupplier = current.suppliers.find(
           (supplier) =>
-            supplier.manual &&
             supplier.area === input.area &&
             supplier.name.toLowerCase() === supplierName.toLowerCase(),
         );

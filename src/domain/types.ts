@@ -17,12 +17,9 @@ export type HalalStatus = 'verified' | 'pending' | 'unverified';
 
 export type Tier = 'learner' | 'verified' | 'monitored';
 
-export type Area =
-  | 'Kota Kinabalu'
-  | 'Sandakan'
-  | 'Tawau'
-  | 'Keningau'
-  | 'Lahad Datu';
+import type { Area } from './places';
+
+export type { Area };
 
 export type SupplierCategory =
   | 'Poultry & meat'

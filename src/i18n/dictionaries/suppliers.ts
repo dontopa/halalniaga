@@ -58,6 +58,24 @@ const dictionary: Record<string, string> = {
   'Nearby shops for fresh chicken, beef and mutton, pinned by area.':
     'Kedai berdekatan untuk ayam, daging lembu dan kambing segar, ditanda mengikut kawasan.',
   'Goods supplier map': 'Peta pembekal barangan',
+  'All shops': 'Semua kedai',
+  'No goods listed yet. Halal status not recorded.':
+    'Belum ada barangan disenaraikan. Status halal belum direkodkan.',
+  'Add shops': 'Tambah kedai',
+  'One shop per line: name, then the coordinates copied from Google Maps. Area and distance are filled in automatically.':
+    'Satu baris satu kedai: nama, kemudian koordinat yang disalin dari Google Maps. Kawasan dan jarak diisi secara automatik.',
+  'Add to list': 'Tambah ke senarai',
+  '{count} shops added to the list below. Press “Save suppliers” to publish them.':
+    '{count} kedai ditambah ke senarai di bawah. Tekan “Simpan pembekal” untuk menerbitkannya.',
+  '{count} lines could not be read. Use: shop name, then Google Maps coordinates in Sabah.':
+    '{count} baris tidak dapat dibaca. Guna: nama kedai, kemudian koordinat Google Maps di Sabah.',
+  Address: 'Alamat',
+  'Coordinates (from Google Maps)': 'Koordinat (dari Google Maps)',
+  'Example: 5.9804, 116.0735': 'Contoh: 5.9804, 116.0735',
+  'Those coordinates are not in Sabah. Copy them again from Google Maps.':
+    'Koordinat itu bukan di Sabah. Salin semula dari Google Maps.',
+  'Shop logo or photo': 'Logo atau gambar kedai',
+  'Remove shop': 'Buang kedai',
   'Nearby verified goods': 'Barangan disahkan berdekatan',
   '{count} suppliers': '{count} pembekal',
   'Find a source you can stand behind.': 'Cari sumber yang boleh anda yakini.',
