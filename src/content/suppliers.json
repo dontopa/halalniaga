@@ -281,7 +281,9 @@
     "accent": "#0f6b52",
     "image": "/images/shops/sds-sinsuran.webp",
     "area": "Kota Kinabalu",
-    "distanceKm": 4.6
+    "distanceKm": 4.7,
+    "lat": 5.981611513754126,
+    "lng": 116.073049710872
   },
   {
     "id": "sup-eng-peng-cold-storage",
