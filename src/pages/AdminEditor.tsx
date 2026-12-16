@@ -4,11 +4,9 @@ import {
   ArrowUpRight,
   CheckCircle2,
   LogOut,
-  Plus,
   RefreshCw,
   Save,
   ShieldCheck,
-  Trash2,
 } from 'lucide-react';
 import { Wordmark } from '@/components/Logo';
 import {
@@ -27,13 +25,15 @@ import productsSeed from '@/content/products.json';
 import siteSeed from '@/content/site.json';
 import { useT } from '@/i18n';
 import { LanguageToggle } from '@/i18n/LanguageToggle';
-import { AREAS, parseCoords, parseShops, placeFields } from '@/domain/places';
+import { AREAS, type ShopContent } from '@/domain/places';
 import { cn } from '@/lib/cn';
-import { fileToCompressedDataUrl } from '@/lib/image';
-import { supplierImage } from '@/lib/images';
+import { AdminShops } from '@/pages/AdminShops';
 
 const API = 'https://halalniaga-admin.wm-mustaffa.workers.dev';
-const RAW = 'https://raw.githubusercontent.com/dontopa/halalniaga/main/src/content';
+// Not raw.githubusercontent.com: its 5-minute cache would hand back the list from
+// before the last save, and the next save would then wipe that edit.
+const CONTENT =
+  'https://api.github.com/repos/dontopa/halalniaga/contents/src/content';
 const PIN_KEY = 'halalniaga.admin.pin';
 const GUIDE_URL =
   'https://github.com/dontopa/halalniaga/blob/main/docs/CONTENT-GUIDE.md';
@@ -86,7 +86,6 @@ export const AdminEditor = () => {
   const [products, setProducts] = useState<any[]>(
     productsSeed as unknown as any[],
   );
-  const [shopDraft, setShopDraft] = useState('');
   const [site, setSite] = useState<any>(siteSeed);
   const [siteDraft, setSiteDraft] = useState(JSON.stringify(siteSeed, null, 2));
 
@@ -104,7 +103,10 @@ export const AdminEditor = () => {
       const [latestSite, latestVendor, latestSuppliers, latestProducts] =
         await Promise.all(
           ['site', 'vendor', 'suppliers', 'products'].map(async (file) => {
-            const response = await fetch(`${RAW}/${file}.json?t=${Date.now()}`);
+            const response = await fetch(`${CONTENT}/${file}.json?ref=main`, {
+              cache: 'no-store',
+              headers: { Accept: 'application/vnd.github.raw+json' },
+            });
             if (!response.ok) throw new Error('fetch failed');
             return response.json();
           }),
@@ -115,7 +117,9 @@ export const AdminEditor = () => {
       setSuppliers(latestSuppliers);
       setProducts(latestProducts);
     } catch {
-      // Bundled content is the safe fallback.
+      setError(
+        t('Could not load the latest content. Press Reload before you save anything.'),
+      );
     }
   };
 
@@ -169,7 +173,20 @@ export const AdminEditor = () => {
     setError('');
   };
 
-  const save = async (file: string, content: unknown) => {
+  /** Resolves to an error message, or null once saved. */
+  const save = async (
+    file: string,
+    content: unknown,
+  ): Promise<string | null> => {
+    // ponytail: uploaded logos live inside suppliers.json (~5 KB each) and the
+    // admin worker rejects bodies over 250 KB; store them as files after that.
+    if (JSON.stringify(content).length > 240_000) {
+      const text = t(
+        'The list is too large to save. Remove some uploaded pictures or contact the developer.',
+      );
+      setError(text);
+      return text;
+    }
     setSaving(true);
     setMessage('');
     setError('');
@@ -188,15 +205,26 @@ export const AdminEditor = () => {
           'Saved. GitHub Actions will deploy in 1–2 minutes. Refresh the site after that.',
         ),
       );
+      return null;
     } catch (saveError) {
-      setError(
+      const text =
         saveError instanceof Error
           ? saveError.message
-          : t('Could not save. Please try again.'),
-      );
+          : t('Could not save. Please try again.');
+      setError(text);
+      return text;
     } finally {
       setSaving(false);
     }
+  };
+
+  const saveShops = async (next: ShopContent[]) => {
+    const failed = await save('suppliers', next);
+    if (!failed) {
+      setSuppliers(next);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return failed;
   };
 
   const updateHero = (patch: Record<string, unknown>) => {
@@ -219,51 +247,6 @@ export const AdminEditor = () => {
           ? t('Invalid JSON: {message}', { message: parseError.message })
           : t('Invalid JSON.'),
       );
-    }
-  };
-
-  const updateSupplier = (index: number, patch: Record<string, unknown>) => {
-    setSuppliers((current) =>
-      current.map((supplier, itemIndex) =>
-        itemIndex === index ? { ...supplier, ...patch } : supplier,
-      ),
-    );
-  };
-
-  const addShops = () => {
-    const { shops, invalid } = parseShops(
-      shopDraft,
-      suppliers.map((supplier) => supplier.id),
-    );
-    setSuppliers((current) => [...current, ...shops]);
-    // Lines that could not be read stay in the box to be corrected.
-    setShopDraft(invalid.join('\n'));
-    setMessage(
-      shops.length
-        ? t('{count} shops added to the list below. Press “Save suppliers” to publish them.', {
-            count: shops.length,
-          })
-        : '',
-    );
-    setError(
-      invalid.length
-        ? t('{count} lines could not be read. Use: shop name, then Google Maps coordinates in Sabah.', {
-            count: invalid.length,
-          })
-        : '',
-    );
-  };
-
-  const uploadLogo = async (index: number, file: File | undefined) => {
-    if (!file) return;
-    try {
-      // ponytail: logos live inside suppliers.json (~3 KB each) and the admin
-      // worker caps a save at 250 KB, so ~60 uploads; move to files after that.
-      updateSupplier(index, {
-        image: await fileToCompressedDataUrl(file, 96, 0.8),
-      });
-    } catch {
-      setError(t('Could not read that photo. Try a JPG or PNG.'));
     }
   };
 
@@ -296,13 +279,13 @@ export const AdminEditor = () => {
             <LanguageToggle showIcon={false} />
             {authed ? (
               <>
-                <Badge tone="forest" dot>
+                <Badge tone="forest" dot className="hidden sm:inline-flex">
                   {t('Admin')}
                 </Badge>
                 <button
                   type="button"
                   onClick={logout}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] text-ink-2 transition-colors hover:border-forest-200"
+                  className="inline-flex cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] text-ink-2 transition-colors hover:border-forest-200"
                 >
                   <LogOut className="h-3.5 w-3.5" /> {t('Sign out')}
                 </button>
@@ -493,174 +476,12 @@ export const AdminEditor = () => {
             )}
 
             {tab === 'suppliers' && (
-              <Card className="mt-4">
-                <CardHeader
-                  title={t('Goods suppliers')}
-                  description={t('Edit goods supplier details. Keep the existing IDs.')}
-                  action={<Badge tone="neutral">{suppliers.length}</Badge>}
-                />
-                <div className="border-b border-line-soft p-4">
-                  <Field
-                    label="Add shops"
-                    hint="One shop per line: name, then the coordinates copied from Google Maps. Area and distance are filled in automatically."
-                  >
-                    <Textarea
-                      aria-label={t('Add shops')}
-                      value={shopDraft}
-                      onChange={(event) => setShopDraft(event.target.value)}
-                      placeholder={'Kedai Ayam Ali 5.9804, 116.0735\nKedai Ayam Abu 6.1797, 116.2311'}
-                      rows={4}
-                    />
-                  </Field>
-                  <Button
-                    size="sm"
-                    className="mt-3"
-                    onClick={addShops}
-                    disabled={!shopDraft.trim()}
-                  >
-                    <Plus className="h-3.5 w-3.5" /> {t('Add to list')}
-                  </Button>
-                </div>
-                <div className="space-y-2 p-4">
-                  {suppliers.map((supplier, index) => (
-                    <details
-                      key={supplier.id}
-                      className="rounded-xl border border-line bg-paper"
-                    >
-                      <summary className="flex cursor-pointer list-none items-center gap-2.5 px-4 py-2.5 text-[12px] font-medium text-ink">
-                        <img
-                          src={supplier.image || supplierImage(supplier.categories ?? [])}
-                          alt=""
-                          className="h-7 w-7 shrink-0 rounded-md object-cover"
-                        />
-                        {supplier.name}{' '}
-                        <span className="ml-1 font-mono text-[9px] text-ink-3">
-                          {supplier.certificateNo ?? t('No certificate')}
-                        </span>
-                      </summary>
-                      <div className="grid gap-3 border-t border-line-soft p-4 sm:grid-cols-2">
-                        {field('Name', supplier.name ?? '', (value) =>
-                          updateSupplier(index, { name: value }),
-                        )}
-                        {field('Short name', supplier.shortName ?? '', (value) =>
-                          updateSupplier(index, { shortName: value }),
-                        )}
-                        <Field label={t('Area')}>
-                          <Select
-                            aria-label={t('Area')}
-                            value={supplier.area}
-                            onChange={(event) =>
-                              updateSupplier(index, {
-                                area: event.target.value,
-                              })
-                            }
-                          >
-                            {AREAS.map((area) => (
-                              <option key={area}>{area}</option>
-                            ))}
-                          </Select>
-                        </Field>
-                        {field('Address', supplier.address ?? '', (value) =>
-                          updateSupplier(index, { address: value }),
-                        )}
-                        <Field
-                          label="Coordinates (from Google Maps)"
-                          hint="Example: 5.9804, 116.0735"
-                        >
-                          <Input
-                            key={`${supplier.lat},${supplier.lng}`}
-                            aria-label={t('Coordinates (from Google Maps)')}
-                            defaultValue={
-                              supplier.lat ? `${supplier.lat}, ${supplier.lng}` : ''
-                            }
-                            onBlur={(event) => {
-                              const text = event.target.value;
-                              if (text === `${supplier.lat}, ${supplier.lng}`) return;
-                              const coords = parseCoords(text);
-                              if (coords) {
-                                setError('');
-                                updateSupplier(index, placeFields(coords));
-                              } else if (text.trim()) {
-                                setError(t('Those coordinates are not in Sabah. Copy them again from Google Maps.'));
-                              }
-                            }}
-                          />
-                        </Field>
-                        <Field label="Shop logo or photo">
-                          <input
-                            type="file"
-                            accept="image/*"
-                            aria-label={t('Shop logo or photo')}
-                            onChange={(event) =>
-                              void uploadLogo(index, event.target.files?.[0])
-                            }
-                            className="block w-full text-[11px] text-ink-2"
-                          />
-                        </Field>
-                        {field('Certificate no.', supplier.certificateNo ?? '', (value) =>
-                          updateSupplier(index, {
-                            certificateNo: value || null,
-                          }),
-                        )}
-                        {field(
-                          'Valid for (days from today)',
-                          supplier.validInDays ?? 0,
-                          (value) =>
-                            updateSupplier(index, {
-                              validInDays: Number(value) || 0,
-                            }),
-                          { type: 'number' },
-                        )}
-                        {field('Distance (km)', supplier.distanceKm ?? 0, (value) =>
-                          updateSupplier(index, {
-                            distanceKm: Number(value) || 0,
-                          }),
-                          { type: 'number' },
-                        )}
-                        {field(
-                          'Categories (comma separated)',
-                          (supplier.categories ?? []).join(', '),
-                          (value) =>
-                            updateSupplier(index, {
-                              categories: asList(value),
-                            }),
-                        )}
-                        {field(
-                          'Tags (comma separated)',
-                          (supplier.tags ?? []).join(', '),
-                          (value) =>
-                            updateSupplier(index, { tags: asList(value) }),
-                        )}
-                        {!products.some(
-                          (product) => product.supplierId === supplier.id,
-                        ) && (
-                          <div className="flex items-end justify-end sm:col-span-2">
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              onClick={() =>
-                                setSuppliers((current) =>
-                                  current.filter((item) => item.id !== supplier.id),
-                                )
-                              }
-                            >
-                              <Trash2 className="h-3.5 w-3.5" /> {t('Remove shop')}
-                            </Button>
-                          </div>
-                        )}
-                      </div>
-                    </details>
-                  ))}
-                </div>
-                <div className="flex justify-end border-t border-line-soft px-5 py-4">
-                  <Button
-                    onClick={() => void save('suppliers', suppliers)}
-                    disabled={saving}
-                  >
-                    <Save className="h-4 w-4" /> {t('Save suppliers')}
-                  </Button>
-                </div>
-              </Card>
+              <AdminShops
+                shops={suppliers}
+                products={products}
+                saving={saving}
+                onSave={saveShops}
+              />
             )}
 
             {tab === 'products' && (

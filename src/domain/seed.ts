@@ -456,6 +456,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
 type SupplierContent = Omit<Supplier, 'issuedOn' | 'validUntil'> & {
   issuedDaysAgo: number | null;
   validInDays: number | null;
+  validUntil?: string | null;
 };
 
 const suppliers: Supplier[] = (
@@ -464,8 +465,11 @@ const suppliers: Supplier[] = (
   ...supplier,
   issuedOn:
     supplier.issuedDaysAgo === null ? null : daysAgo(supplier.issuedDaysAgo),
-  validUntil:
-    supplier.validInDays === null ? null : daysAhead(supplier.validInDays),
+  validUntil: supplier.validUntil
+    ? new Date(`${supplier.validUntil}T12:00:00`).toISOString()
+    : supplier.validInDays === null
+      ? null
+      : daysAhead(supplier.validInDays),
 }));
 
 export const PRODUCTS = productsContent as unknown as Product[];

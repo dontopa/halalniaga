@@ -61,20 +61,68 @@ const dictionary: Record<string, string> = {
   'All shops': 'Semua kedai',
   'No goods listed yet. Halal status not recorded.':
     'Belum ada barangan disenaraikan. Status halal belum direkodkan.',
-  'Add shops': 'Tambah kedai',
-  'One shop per line: name, then the coordinates copied from Google Maps. Area and distance are filled in automatically.':
-    'Satu baris satu kedai: nama, kemudian koordinat yang disalin dari Google Maps. Kawasan dan jarak diisi secara automatik.',
-  'Add to list': 'Tambah ke senarai',
-  '{count} shops added to the list below. Press “Save suppliers” to publish them.':
-    '{count} kedai ditambah ke senarai di bawah. Tekan “Simpan pembekal” untuk menerbitkannya.',
-  '{count} lines could not be read. Use: shop name, then Google Maps coordinates in Sabah.':
-    '{count} baris tidak dapat dibaca. Guna: nama kedai, kemudian koordinat Google Maps di Sabah.',
   Address: 'Alamat',
   'Coordinates (from Google Maps)': 'Koordinat (dari Google Maps)',
-  'Example: 5.9804, 116.0735': 'Contoh: 5.9804, 116.0735',
   'Those coordinates are not in Sabah. Copy them again from Google Maps.':
     'Koordinat itu bukan di Sabah. Salin semula dari Google Maps.',
+  'Shops on the map': 'Kedai di peta',
+  'Add a shop or edit one. Each save publishes to the live site.':
+    'Tambah atau sunting kedai. Setiap simpanan terus diterbitkan ke laman live.',
+  'Add shop': 'Tambah kedai',
+  'Edit shop': 'Sunting kedai',
+  'Paste many shops': 'Tampal banyak kedai',
+  'Search shops…': 'Cari kedai…',
+  'No shop matches this search.': 'Tiada kedai sepadan dengan carian ini.',
+  'No map pin': 'Tiada pin peta',
+  Edit: 'Sunting',
   'Shop logo or photo': 'Logo atau gambar kedai',
+  'Choose picture': 'Pilih gambar',
+  'Change picture': 'Tukar gambar',
+  'Use standard icon': 'Guna ikon biasa',
+  'Processing picture…': 'Memproses gambar…',
+  'JPG, PNG or WebP, up to 10 MB': 'JPG, PNG atau WebP, maksimum 10 MB',
+  'Best: square (1:1), at least 256 × 256 px':
+    'Paling elok: segi empat sama (1:1), sekurang-kurangnya 256 × 256 px',
+  'Large pictures are resized and compressed automatically':
+    'Gambar besar dikecilkan dan dimampatkan secara automatik',
+  'Ready: {before} compressed to {after}.':
+    'Siap: {before} dimampatkan kepada {after}.',
+  'This picture is smaller than 256 px and may look blurry.':
+    'Gambar ini lebih kecil daripada 256 px dan mungkin nampak kabur.',
+  'This file is over 10 MB. Choose a smaller picture.':
+    'Fail ini melebihi 10 MB. Pilih gambar yang lebih kecil.',
+  'Could not read this picture. Use a JPG, PNG or WebP file.':
+    'Gambar ini tidak dapat dibaca. Guna fail JPG, PNG atau WebP.',
+  'Shop details': 'Maklumat kedai',
+  'Shop name': 'Nama kedai',
+  'Enter the shop name.': 'Isi nama kedai.',
+  'In Google Maps, right-click the shop and click the numbers to copy them.':
+    'Di Google Maps, klik kanan pada kedai dan klik nombor itu untuk menyalinnya.',
+  'Found: {area}, {distance} km from the stall.':
+    'Dijumpai: {area}, {distance} km dari gerai.',
+  'Enter the coordinates.': 'Isi koordinat.',
+  'Filled in from the coordinates; change it if needed.':
+    'Diisi daripada koordinat; tukar jika perlu.',
+  'e.g. Lot 12, Jalan Tuaran': 'cth. Lot 12, Jalan Tuaran',
+  'Halal certificate and tags (optional)': 'Sijil halal dan tag (pilihan)',
+  'Leave blank if there is no certificate.': 'Biarkan kosong jika tiada sijil.',
+  'Separate with commas, e.g. Fresh daily, Wholesale':
+    'Asingkan dengan koma, cth. Segar setiap hari, Borong',
+  Tags: 'Tag',
+  'Save and publish': 'Simpan & terbitkan',
+  'Saving…': 'Menyimpan…',
+  'Discard your changes?': 'Buang perubahan anda?',
+  'Remove {name} from the shop list?': 'Buang {name} daripada senarai kedai?',
+  'One shop per line: name, then coordinates. Add logos afterwards with Edit.':
+    'Satu baris satu kedai: nama, kemudian koordinat. Logo boleh ditambah kemudian melalui Sunting.',
+  'Could not load the latest content. Press Reload before you save anything.':
+    'Kandungan terkini tidak dapat dimuatkan. Tekan Muat semula sebelum menyimpan apa-apa.',
+  'Shop list': 'Senarai kedai',
+  '{count} shops ready to add': '{count} kedai sedia ditambah',
+  '{count} lines could not be read. Fix or delete them:':
+    '{count} baris tidak dapat dibaca. Betulkan atau padam:',
+  'The list is too large to save. Remove some uploaded pictures or contact the developer.':
+    'Senarai terlalu besar untuk disimpan. Buang beberapa gambar yang dimuat naik atau hubungi developer.',
   'Remove shop': 'Buang kedai',
   'Nearby verified goods': 'Barangan disahkan berdekatan',
   '{count} suppliers': '{count} pembekal',

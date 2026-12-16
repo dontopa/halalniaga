@@ -71,6 +71,31 @@ export const placeFields = ({ lat, lng }: { lat: number; lng: number }) => {
   };
 };
 
+/** A shop as stored in src/content/suppliers.json. */
+export interface ShopContent {
+  id: string;
+  name: string;
+  shortName: string;
+  area: Area;
+  address: string;
+  categories: string[];
+  distanceKm: number;
+  certificateNo: string | null;
+  issuedDaysAgo: number | null;
+  validInDays: number | null;
+  /** Real expiry date, YYYY-MM-DD. Wins over the demo value validInDays. */
+  validUntil?: string | null;
+  rating: number;
+  reviewCount: number;
+  tags: string[];
+  accent: string;
+  image?: string;
+  lat?: number;
+  lng?: number;
+}
+
+export const DEFAULT_SHOP_IMAGE = '/images/shops/kedai.webp';
+
 const slug = (name: string) =>
   name
     .toLowerCase()
@@ -78,13 +103,41 @@ const slug = (name: string) =>
     .replace(/^-|-$/g, '') || 'kedai';
 
 /**
- * One shop per line: "Shop name 6.0675, 116.1830".
  * New shops carry no certificate, rating or goods, so nothing is implied
  * about their halal status until someone records it.
  */
+export const createShop = (
+  name: string,
+  coords: { lat: number; lng: number },
+  existingIds: Iterable<string>,
+): ShopContent => {
+  const ids = new Set(existingIds);
+  const base = `sup-${slug(name)}`;
+  let id = base;
+  for (let n = 2; ids.has(id); n += 1) id = `${base}-${n}`;
+  const place = placeFields(coords);
+  return {
+    id,
+    name,
+    shortName: name.slice(0, 28),
+    address: `${place.area}, Sabah`,
+    categories: ['Poultry & meat'],
+    certificateNo: null,
+    issuedDaysAgo: null,
+    validInDays: null,
+    rating: 0,
+    reviewCount: 0,
+    tags: [],
+    accent: '#0f6b52',
+    image: DEFAULT_SHOP_IMAGE,
+    ...place,
+  };
+};
+
+/** One shop per line: "Shop name 6.0675, 116.1830". */
 export const parseShops = (text: string, existingIds: string[]) => {
   const ids = new Set(existingIds);
-  const shops = [];
+  const shops: ShopContent[] = [];
   const invalid: string[] = [];
   for (const line of text.split('\n').map((item) => item.trim())) {
     if (!line) continue;
@@ -94,28 +147,9 @@ export const parseShops = (text: string, existingIds: string[]) => {
       invalid.push(line);
       continue;
     }
-    const name = match[1].trim();
-    const base = `sup-${slug(name)}`;
-    let id = base;
-    for (let n = 2; ids.has(id); n += 1) id = `${base}-${n}`;
-    ids.add(id);
-    const place = placeFields(coords);
-    shops.push({
-      id,
-      name,
-      shortName: name.slice(0, 28),
-      address: `${place.area}, Sabah`,
-      categories: ['Poultry & meat'],
-      certificateNo: null,
-      issuedDaysAgo: null,
-      validInDays: null,
-      rating: 0,
-      reviewCount: 0,
-      tags: [] as string[],
-      accent: '#0f6b52',
-      image: '/images/shops/kedai.webp',
-      ...place,
-    });
+    const shop = createShop(match[1].trim(), coords, ids);
+    ids.add(shop.id);
+    shops.push(shop);
   }
   return { shops, invalid };
 };

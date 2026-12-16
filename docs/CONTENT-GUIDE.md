@@ -73,20 +73,21 @@ still commit content but will skip deployment until the secret exists.
 ## Adding shops to the map
 
 1. Open <https://halalniaga.pages.dev/admin> and sign in with the admin PIN.
-2. Open the **Pembekal** (Suppliers) tab. Under **Tambah kedai**, paste one
-   shop per line: the name, then the coordinates copied from Google Maps
-   (right-click the shop on the map, click the numbers to copy them).
+2. Open the **Pembekal** (Suppliers) tab and click **Tambah kedai**.
+3. Fill in the name and the coordinates. In Google Maps, right-click the shop
+   and click the numbers to copy them. The area is filled in automatically.
+4. Optional: click **Pilih gambar** to add a logo. JPG, PNG or WebP up to
+   10 MB; square pictures of at least 256 × 256 px look best. It is resized and
+   compressed automatically. Without one, a standard shop icon is used.
+5. Click **Simpan & terbitkan**. The live site updates in 1–2 minutes.
 
-   ```
-   Kedai Ayam Ali 5.9804, 116.0735
-   Kedai Ayam Abu 6.1797, 116.2311
-   ```
+To change or remove a shop, click **Sunting** next to it. To add many at once,
+use **Tampal banyak kedai** with one shop per line:
 
-3. Click **Tambah ke senarai**. Area and distance are filled in automatically.
-4. Optional: open the shop in the list and upload its logo or photo. It is
-   resized automatically. Without one, a standard shop icon is used.
-5. Click **Simpan pembekal**. The live site updates after the GitHub Action
-   passes.
+```
+Kedai Ayam Ali 5.9804, 116.0735
+Kedai Ayam Abu 6.1797, 116.2311
+```
 
 A new shop has no certificate, rating or goods, and the app says its halal
 status is not recorded. Only shops without products can be removed.
