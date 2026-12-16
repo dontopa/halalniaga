@@ -1,16 +1,16 @@
 {
   "hero": {
-    "eyebrow": "Sabah pilot \u00b7 UMS student innovation",
+    "eyebrow": "Sabah pilot · UMS student innovation",
     "titleLines": [
       "Source with",
       "confidence.",
       "Serve with"
     ],
     "titleEmphasis": "certainty.",
-    "lead": "HALALNiaga is a digital halal ecosystem for small food vendors \u2014 connecting goods suppliers with item-level halal status for fresh chicken, beef and mutton, practical training and a traceable record customers can scan at the stall.",
+    "lead": "HALALNiaga is a digital halal ecosystem for small food vendors — connecting goods suppliers with item-level halal status for fresh chicken, beef and mutton, practical training and a traceable record customers can scan at the stall.",
     "ctaPrimary": "Explore the live demo",
     "ctaSecondary": "See how it works",
-    "disclaimer": "Programme recognition only. HALALNiaga does not issue halal certification \u2014 that remains with JAKIM and the state Islamic authorities.",
+    "disclaimer": "Programme recognition only. HALALNiaga does not issue halal certification — that remains with JAKIM and the state Islamic authorities.",
     "chips": [
       "Poultry & meat first",
       "Installable PWA",
@@ -49,7 +49,7 @@
     {
       "number": "03",
       "title": "Halal knowledge is uneven",
-      "body": "Many vendors still reduce halal to \u201cno pork, no alcohol\u201d, missing slaughter, storage and separation."
+      "body": "Many vendors still reduce halal to “no pork, no alcohol”, missing slaughter, storage and separation."
     },
     {
       "number": "04",
@@ -80,7 +80,7 @@
     {
       "id": "suppliers",
       "title": "Halal goods finder",
-      "description": "Search goods suppliers for fresh chicken, beef and mutton by area, then check the halal status of each listed item \u2014 because a company certificate does not automatically cover every item.",
+      "description": "Search goods suppliers for fresh chicken, beef and mutton by area, then check the halal status of each listed item — because a company certificate does not automatically cover every item.",
       "detail": [
         "Poultry & meat focus",
         "Nearest first",
@@ -90,7 +90,7 @@
     {
       "id": "education",
       "title": "Halal education & training",
-      "description": "Six short modules written for busy stalls \u2014 foundations, slaughter, ingredients, separation, storage and records.",
+      "description": "Six short modules written for busy stalls — foundations, slaughter, ingredients, separation, storage and records.",
       "detail": [
         "Video-length lessons",
         "Scenario quizzes",
@@ -120,7 +120,7 @@
     {
       "id": "qr",
       "title": "QR verification",
-      "description": "A stall-side QR opens the vendor\u2019s programme record \u2014 training, sourcing, assessment and last inspection.",
+      "description": "A stall-side QR opens the vendor’s programme record — training, sourcing, assessment and last inspection.",
       "detail": [
         "Customer-facing profile",
         "No app required",
@@ -196,27 +196,27 @@
   "pilotAreas": [
     {
       "area": "Kota Kinabalu",
-      "note": "Pilot core \u00b7 24 stalls",
+      "note": "Pilot core · 24 stalls",
       "active": true
     },
     {
       "area": "Sandakan",
-      "note": "Phase 2 \u00b7 supplier onboarding",
+      "note": "Phase 2 · supplier onboarding",
       "active": false
     },
     {
       "area": "Tawau",
-      "note": "Phase 2 \u00b7 cold-chain partners",
+      "note": "Phase 2 · cold-chain partners",
       "active": false
     },
     {
       "area": "Keningau",
-      "note": "Phase 3 \u00b7 market vendors",
+      "note": "Phase 3 · market vendors",
       "active": false
     },
     {
       "area": "Lahad Datu",
-      "note": "Phase 3 \u00b7 food trucks",
+      "note": "Phase 3 · food trucks",
       "active": false
     }
   ],
@@ -246,19 +246,19 @@
     {
       "quote": "I already keep receipts. I just never had a reason to file them properly.",
       "name": "Kak Nur",
-      "role": "Nasi campur stall \u00b7 Tanjung Aru",
+      "role": "Nasi campur stall · Tanjung Aru",
       "initials": "KN"
     },
     {
       "quote": "I want to do this properly, but it has to fit a two-person kitchen and a 6am prep window.",
       "name": "Daniel",
-      "role": "Kopitiam owner \u00b7 Gaya Street",
+      "role": "Kopitiam owner · Gaya Street",
       "initials": "DT"
     },
     {
-      "quote": "I don\u2019t need a certificate on the wall. I need to know where the chicken came from.",
+      "quote": "I don’t need a certificate on the wall. I need to know where the chicken came from.",
       "name": "Farah",
-      "role": "Regular customer \u00b7 Kota Kinabalu",
+      "role": "Regular customer · Kota Kinabalu",
       "initials": "FA"
     }
   ],
@@ -282,7 +282,7 @@
     {
       "name": "Premium",
       "price": "RM30",
-      "priceNote": "Once-off \u00b7 starter kit",
+      "priceNote": "Once-off · starter kit",
       "description": "For vendors ready to manage their operation more carefully.",
       "features": [
         "Everything in Basic",
@@ -299,8 +299,8 @@
     },
     {
       "name": "Pro / Biz",
-      "price": "RM60\u201380",
-      "priceNote": "Per month \u00b7 suggested",
+      "price": "RM60–80",
+      "priceNote": "Per month · suggested",
       "description": "For vendors who want fuller guidance and monitoring.",
       "features": [
         "Everything in Premium",
